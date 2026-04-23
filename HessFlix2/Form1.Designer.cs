@@ -1,6 +1,6 @@
 ﻿namespace HessFlix2
 {
-    partial class Form1
+    partial class Fenetre_Principale
     {
         /// <summary>
         ///  Required designer variable.
@@ -28,15 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fenetre_Principale));
             SuspendLayout();
             // 
-            // Form1
+            // Fenetre_Principale
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.WindowFrame;
             ClientSize = new Size(1308, 762);
-            Name = "Form1";
-            Text = "Form1";
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Name = "Fenetre_Principale";
+            Text = "HessFlix";
             ResumeLayout(false);
         }
 
