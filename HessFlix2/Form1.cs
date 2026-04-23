@@ -1,8 +1,8 @@
 namespace HessFlix2
 {
-    public partial class Form1 : Form
+    public partial class Fenetre_Principale : Form
     {
-        public Form1()
+        public Fenetre_Principale()
         {
             InitializeComponent();
         }
