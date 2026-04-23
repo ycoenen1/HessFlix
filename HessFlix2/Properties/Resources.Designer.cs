@@ -63,6 +63,36 @@ namespace Fenetre_Principale.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap _1900x1900_000000_80_0_0 {
+            get {
+                object obj = ResourceManager.GetObject("1900x1900-000000-80-0-0", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap _23_avr__2026__09_47_45 {
+            get {
+                object obj = ResourceManager.GetObject("23 avr. 2026, 09_47_45", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ChatGPT_Image_23_avr__2026__09_45_18 {
+            get {
+                object obj = ResourceManager.GetObject("ChatGPT Image 23 avr. 2026, 09_45_18", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap desktop_wallpaper_twista_tiled_lil_troy {
             get {
                 object obj = ResourceManager.GetObject("desktop-wallpaper-twista-tiled-lil-troy", resourceCulture);
