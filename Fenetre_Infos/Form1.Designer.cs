@@ -29,13 +29,35 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fenetre_Infos));
+            lancerLecture = new Button();
+            btnRetourArriere = new Button();
             SuspendLayout();
+            // 
+            // lancerLecture
+            // 
+            lancerLecture.Location = new Point(516, 244);
+            lancerLecture.Name = "lancerLecture";
+            lancerLecture.Size = new Size(75, 23);
+            lancerLecture.TabIndex = 0;
+            lancerLecture.Text = "Lancer";
+            lancerLecture.UseVisualStyleBackColor = true;
+            // 
+            // btnRetourArriere
+            // 
+            btnRetourArriere.BackgroundImage = (Image)resources.GetObject("btnRetourArriere.BackgroundImage");
+            btnRetourArriere.Location = new Point(12, 12);
+            btnRetourArriere.Name = "btnRetourArriere";
+            btnRetourArriere.Size = new Size(53, 37);
+            btnRetourArriere.TabIndex = 1;
+            btnRetourArriere.UseVisualStyleBackColor = true;
             // 
             // Fenetre_Infos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1259, 658);
+            Controls.Add(btnRetourArriere);
+            Controls.Add(lancerLecture);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Fenetre_Infos";
             Text = "HessFlix";
@@ -43,5 +65,8 @@
         }
 
         #endregion
+
+        private Button lancerLecture;
+        private Button btnRetourArriere;
     }
 }
