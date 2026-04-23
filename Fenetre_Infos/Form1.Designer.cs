@@ -44,8 +44,8 @@
             // 
             // lancerLecture
             // 
-            lancerLecture.BackColor = Color.Lime;
-            lancerLecture.ForeColor = Color.Black;
+            lancerLecture.BackColor = Color.Red;
+            lancerLecture.ForeColor = Color.White;
             lancerLecture.Location = new Point(295, 244);
             lancerLecture.Name = "lancerLecture";
             lancerLecture.Size = new Size(101, 23);
@@ -56,7 +56,7 @@
             // btnRetourArriere
             // 
             btnRetourArriere.AutoSize = true;
-            btnRetourArriere.BackColor = Color.DimGray;
+            btnRetourArriere.BackColor = Color.Black;
             btnRetourArriere.BackgroundImageLayout = ImageLayout.Zoom;
             btnRetourArriere.CausesValidation = false;
             btnRetourArriere.ForeColor = Color.White;
@@ -109,7 +109,7 @@
             // 
             // textBoxResume
             // 
-            textBoxResume.BackColor = SystemColors.WindowFrame;
+            textBoxResume.BackColor = Color.Black;
             textBoxResume.ForeColor = Color.White;
             textBoxResume.Location = new Point(60, 332);
             textBoxResume.Multiline = true;
@@ -119,7 +119,7 @@
             // 
             // textBox1
             // 
-            textBox1.BackColor = SystemColors.WindowFrame;
+            textBox1.BackColor = Color.Black;
             textBox1.Location = new Point(394, 347);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
@@ -150,7 +150,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.DimGray;
+            BackColor = Color.Black;
             ClientSize = new Size(1259, 658);
             Controls.Add(label2);
             Controls.Add(label1);
