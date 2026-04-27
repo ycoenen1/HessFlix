@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fenetre_Infos", "Fenetre_In
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lecteur_Video", "Lecteur_Video\Lecteur_Video.csproj", "{A3E26208-2404-497A-93E2-41072A27C211}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fenetre_Video", "WinFormsApp3\Fenetre_Video.csproj", "{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{A3E26208-2404-497A-93E2-41072A27C211}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A3E26208-2404-497A-93E2-41072A27C211}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A3E26208-2404-497A-93E2-41072A27C211}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
