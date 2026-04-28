@@ -56,6 +56,7 @@
             videoView1.Size = new Size(800, 373);
             videoView1.TabIndex = 0;
             videoView1.Text = "videoView1";
+            videoView1.MouseMove += Form1_MouseMove;
             // 
             // menuStrip1
             // 
@@ -133,6 +134,24 @@
             button1.MouseMove += Form1_MouseMove;
             // 
             // trackBar2
+            // 
+            trackBar2.Location = new Point(0, 406);
+            trackBar2.Name = "trackBar2";
+            trackBar2.Size = new Size(690, 45);
+            trackBar2.TabIndex = 4;
+            trackBar2.Scroll += trackBar2_Scroll;
+            trackBar2.MouseDown += trackBar2_MouseDown;
+            trackBar2.MouseMove += Form1_MouseMove;
+            trackBar2.MouseUp += trackBar2_MouseUp;
+            // 
+            // labelTime
+            // 
+            labelTime.Anchor = AnchorStyles.None;
+            labelTime.AutoSize = true;
+            labelTime.Location = new Point(351, 424);
+            labelTime.Name = "labelTime";
+            labelTime.Size = new Size(0, 15);
+            labelTime.TabIndex = 5;
             // 
             trackBar2.Location = new Point(0, 406);
             trackBar2.Name = "trackBar2";
