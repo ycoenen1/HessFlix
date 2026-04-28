@@ -252,9 +252,8 @@ namespace WinFormsApp3
 
         private void CenterLabelUnderTrackBar()
         {
-            // Centre horizontalement sous la TrackBar
             labelTime.Left = trackBar2.Left + (trackBar2.Width - labelTime.Width) / 2;
-            labelTime.Top = trackBar2.Bottom - 15; // 5px en dessous
+            labelTime.Top = trackBar2.Bottom - 15; 
         }
 
 
