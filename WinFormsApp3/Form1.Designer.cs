@@ -144,6 +144,8 @@
             // 
             labelTime.Anchor = AnchorStyles.None;
             labelTime.AutoSize = true;
+            labelTime.BackColor = Color.DarkRed;
+            labelTime.ForeColor = SystemColors.ControlLightLight;
             labelTime.Location = new Point(351, 424);
             labelTime.Name = "labelTime";
             labelTime.Size = new Size(0, 15);
@@ -161,6 +163,7 @@
             Controls.Add(trackBar1);
             Controls.Add(videoView1);
             Controls.Add(menuStrip1);
+            ForeColor = SystemColors.ControlLightLight;
             KeyPreview = true;
             MainMenuStrip = menuStrip1;
             Name = "Form1";
