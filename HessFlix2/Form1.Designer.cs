@@ -25,6 +25,8 @@
             lblTitre = new Label();
             txtSuggestion = new TextBox();
             btnEnvoyer = new Button();
+            label1 = new Label();
+            label2 = new Label();
             ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
             panelSuggestion.SuspendLayout();
             SuspendLayout();
@@ -44,7 +46,7 @@
             Bar_Recherche.BorderStyle = BorderStyle.FixedSingle;
             Bar_Recherche.Font = new Font("Segoe UI", 10F);
             Bar_Recherche.ForeColor = Color.White;
-            Bar_Recherche.Location = new Point(376, 37);
+            Bar_Recherche.Location = new Point(429, 35);
             Bar_Recherche.Name = "Bar_Recherche";
             Bar_Recherche.PlaceholderText = "Rechercher un film, une série...";
             Bar_Recherche.Size = new Size(400, 25);
@@ -56,7 +58,7 @@
             BTN_Recherche.FlatStyle = FlatStyle.Flat;
             BTN_Recherche.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             BTN_Recherche.ForeColor = Color.White;
-            BTN_Recherche.Location = new Point(799, 36);
+            BTN_Recherche.Location = new Point(835, 36);
             BTN_Recherche.Name = "BTN_Recherche";
             BTN_Recherche.Size = new Size(108, 24);
             BTN_Recherche.TabIndex = 1;
@@ -106,12 +108,40 @@
             btnEnvoyer.Text = "Envoyer";
             btnEnvoyer.UseVisualStyleBackColor = false;
             // 
+            // label1
+            // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            label1.AutoSize = true;
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            label1.ForeColor = Color.White;
+            label1.Location = new Point(1190, 156);
+            label1.Name = "label1";
+            label1.Size = new Size(133, 19);
+            label1.TabIndex = 4;
+            label1.Text = "🔥 11,1M visiteurs";
+            // 
+            // label2
+            // 
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            label2.AutoSize = true;
+            label2.BackColor = Color.Transparent;
+            label2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            label2.ForeColor = Color.White;
+            label2.Location = new Point(1190, 191);
+            label2.Name = "label2";
+            label2.Size = new Size(149, 19);
+            label2.TabIndex = 5;
+            label2.Text = "🌐+18 Langue Dispo";
+            // 
             // Fenetre_Principale
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(1351, 746);
+            Controls.Add(label2);
+            Controls.Add(label1);
             Controls.Add(panelSuggestion);
             Controls.Add(BTN_Recherche);
             Controls.Add(Bar_Recherche);
@@ -137,5 +167,7 @@
         private Label lblTitre;
         private TextBox txtSuggestion;
         private Button btnEnvoyer;
+        private Label label1;
+        private Label label2;
     }
 }
