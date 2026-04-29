@@ -22,17 +22,15 @@ namespace WinFormsApp3
         public Timer _timer;
         private bool _isDragging = false;
         private Timer _hideTimer;
-        private bool _controlsVisible = true;
         private Point _lastMousePos;
-        private DateTime _lastMouseMoveTime;
 
         public Form1()
         {
             InitializeComponent();
             Core.Initialize();
 
-            this.KeyPreview = true;
-            this.KeyDown += new KeyEventHandler(ShortcutEvent);
+            KeyPreview = true;
+            KeyDown += new KeyEventHandler(ShortcutEvent);
 
             VideoSize = videoView1.Size;
             FormSize = this.Size;
@@ -46,16 +44,18 @@ namespace WinFormsApp3
             trackBar1.Maximum = 100;
             trackBar1.Value = 50;
             trackBar2.Minimum = 0;
-            trackBar2.Maximum = 1000;
+            trackBar2.Maximum = 100;
+            
             _mp.Volume = trackBar1.Value;
-            button1.Width = 46;
-            button1.Height = 46;
-            button1.BringToFront();
+            Button_pause.Width = 46;
+            Button_pause.Height = 46;
+            Button_pause.BringToFront();
             string logoPath = Path.Combine(Application.StartupPath, "logo.png");
             //button1.BackgroundImage = Image.FromFile(logoPath);
             trackBar1.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            trackBar2.Anchor = AnchorStyles.Bottom;
+            trackBar2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             trackBar2.BringToFront();
+            trackBar2.Width = videoView1.Width - trackBar1.Width;
             trackBar1.BringToFront();
             CenterLabelUnderTrackBar();
             labelTime.BringToFront();
@@ -65,8 +65,6 @@ namespace WinFormsApp3
             _timer.Interval = 500;
             _timer.Tick += Timer_Tick;
 
-            _lastMousePos = Cursor.Position;
-            _lastMouseMoveTime = DateTime.Now;
 
             _hideTimer = new Timer { Interval = 2000 };
             _hideTimer.Tick += HideTimer_Tick;
@@ -90,7 +88,7 @@ namespace WinFormsApp3
             menuStrip1.Visible = false;
             trackBar2.Visible = false;
             labelTime.Visible = false;
-            button1.Visible = false;
+            Button_pause.Visible = false;
             _hideTimer.Stop();
 
         }
@@ -259,6 +257,7 @@ namespace WinFormsApp3
 
         private void Form1_Resize(object sender, EventArgs e)
         {
+            trackBar2.Width = videoView1.Width - trackBar1.Width;
             CenterLabelUnderTrackBar();
         }
 
@@ -268,7 +267,7 @@ namespace WinFormsApp3
             trackBar1.Visible = true;
             trackBar2.Visible = true;
             labelTime.Visible = true;
-            button1.Visible = true;
+            Button_pause.Visible = true;
             _hideTimer.Stop();
             _hideTimer.Start();
         }
