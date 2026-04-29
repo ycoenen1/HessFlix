@@ -11,5 +11,10 @@ namespace HessFlix2
         {
 
         }
+
+        private void BTN_Recherche_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

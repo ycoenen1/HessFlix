@@ -29,12 +29,16 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fenetre_Principale));
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             Bar_Recherche = new TextBox();
             BTN_Recherche = new Button();
-            pictureBox1 = new PictureBox();
+            Logo_App = new PictureBox();
+            Liste_Films = new DataGridView();
             label1 = new Label();
-            label2 = new Label();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            panelSuggestion = new Panel();
+            ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Liste_Films).BeginInit();
             SuspendLayout();
             // 
             // Bar_Recherche
@@ -63,15 +67,45 @@
             BTN_Recherche.TabIndex = 1;
             BTN_Recherche.Text = "Rechercher";
             BTN_Recherche.UseVisualStyleBackColor = false;
+            BTN_Recherche.Click += BTN_Recherche_Click;
             // 
-            // pictureBox1
+            // Logo_App
             // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(12, 12);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(358, 83);
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
+            Logo_App.Image = (Image)resources.GetObject("Logo_App.Image");
+            Logo_App.Location = new Point(12, 12);
+            Logo_App.Name = "Logo_App";
+            Logo_App.Size = new Size(358, 83);
+            Logo_App.TabIndex = 0;
+            Logo_App.TabStop = false;
+            // 
+            // Liste_Films
+            // 
+            Liste_Films.BackgroundColor = Color.BlanchedAlmond;
+            Liste_Films.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(30, 30, 30);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            Liste_Films.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            Liste_Films.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.Black;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.DarkRed;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            Liste_Films.DefaultCellStyle = dataGridViewCellStyle2;
+            Liste_Films.EnableHeadersVisualStyles = false;
+            Liste_Films.GridColor = Color.Gray;
+            Liste_Films.Location = new Point(100, 300);
+            Liste_Films.Name = "Liste_Films";
+            Liste_Films.RowHeadersVisible = false;
+            Liste_Films.Size = new Size(1112, 435);
+            Liste_Films.TabIndex = 3;
             // 
             // label1
             // 
@@ -80,40 +114,39 @@
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label1.ForeColor = Color.White;
-            label1.Location = new Point(1134, 39);
+            label1.Location = new Point(12, 113);
             label1.Name = "label1";
             label1.Size = new Size(133, 19);
-            label1.TabIndex = 2;
+            label1.TabIndex = 4;
             label1.Text = "🔥 11,1M visiteurs";
             // 
-            // label2
+            // panelSuggestion
             // 
-            label2.AutoSize = true;
-            label2.BackColor = Color.Transparent;
-            label2.ForeColor = Color.White;
-            label2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            label2.Location = new Point(31, 309);
-            label2.Name = "label2";
-            label2.Size = new Size(120, 25);
-            label2.TabIndex = 3;
-            label2.Text = "Nom du film";
+            panelSuggestion.BackColor = Color.FromArgb(20, 20, 20);
+            panelSuggestion.BorderStyle = BorderStyle.FixedSingle;
+            panelSuggestion.Location = new Point(1036, 12);
+            panelSuggestion.Name = "panelSuggestion";
+            panelSuggestion.Size = new Size(300, 150);
+            panelSuggestion.TabIndex = 0;
             // 
             // Fenetre_Principale
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
-            ClientSize = new Size(1300, 750);
-            Controls.Add(label2);
+            ClientSize = new Size(1361, 786);
+            Controls.Add(panelSuggestion);
             Controls.Add(label1);
-            Controls.Add(pictureBox1);
+            Controls.Add(Liste_Films);
+            Controls.Add(Logo_App);
             Controls.Add(BTN_Recherche);
             Controls.Add(Bar_Recherche);
             ForeColor = Color.White;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Fenetre_Principale";
             Text = "HessFlix";
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Logo_App).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Liste_Films).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -122,8 +155,9 @@
 
         private TextBox Bar_Recherche;
         private Button BTN_Recherche;
-        private PictureBox pictureBox1;
+        private PictureBox Logo_App;
+        private DataGridView Liste_Films;
         private Label label1;
-        private Label label2;
+        private Panel panelSuggestion;
     }
 }
