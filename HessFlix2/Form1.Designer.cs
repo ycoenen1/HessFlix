@@ -29,7 +29,18 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fenetre_Principale));
+            Logo_App = new PictureBox();
+            ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
             SuspendLayout();
+            // 
+            // Logo_App
+            // 
+            Logo_App.Image = (Image)resources.GetObject("Logo_App.Image");
+            Logo_App.Location = new Point(12, 12);
+            Logo_App.Name = "Logo_App";
+            Logo_App.Size = new Size(358, 83);
+            Logo_App.TabIndex = 0;
+            Logo_App.TabStop = false;
             // 
             // Fenetre_Principale
             // 
@@ -37,13 +48,17 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(1351, 746);
+            Controls.Add(Logo_App);
             ForeColor = Color.White;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Fenetre_Principale";
             Text = "HessFlix";
+            ((System.ComponentModel.ISupportInitialize)Logo_App).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
+
+        private PictureBox Logo_App;
     }
 }
