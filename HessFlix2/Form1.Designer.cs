@@ -2,15 +2,8 @@
 {
     partial class Fenetre_Principale
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,17 +15,18 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fenetre_Principale));
             Logo_App = new PictureBox();
             Bar_Recherche = new TextBox();
             BTN_Recherche = new Button();
+            panelSuggestion = new Panel();
+            lblTitre = new Label();
+            txtSuggestion = new TextBox();
+            btnEnvoyer = new Button();
             ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
+            panelSuggestion.SuspendLayout();
             SuspendLayout();
             // 
             // Logo_App
@@ -41,7 +35,7 @@
             Logo_App.Location = new Point(12, 12);
             Logo_App.Name = "Logo_App";
             Logo_App.Size = new Size(358, 83);
-            Logo_App.TabIndex = 0;
+            Logo_App.TabIndex = 3;
             Logo_App.TabStop = false;
             // 
             // Bar_Recherche
@@ -54,13 +48,11 @@
             Bar_Recherche.Name = "Bar_Recherche";
             Bar_Recherche.PlaceholderText = "Rechercher un film, une série...";
             Bar_Recherche.Size = new Size(400, 25);
-            Bar_Recherche.TabIndex = 0;
-            Bar_Recherche.TextChanged += Bar_Recherche_TextChanged;
+            Bar_Recherche.TabIndex = 2;
             // 
             // BTN_Recherche
             // 
             BTN_Recherche.BackColor = Color.Black;
-            BTN_Recherche.FlatAppearance.BorderSize = 0;
             BTN_Recherche.FlatStyle = FlatStyle.Flat;
             BTN_Recherche.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             BTN_Recherche.ForeColor = Color.White;
@@ -70,7 +62,49 @@
             BTN_Recherche.TabIndex = 1;
             BTN_Recherche.Text = "Rechercher";
             BTN_Recherche.UseVisualStyleBackColor = false;
-            BTN_Recherche.Click += BTN_Recherche_Click;
+            // 
+            // panelSuggestion
+            // 
+            panelSuggestion.BackColor = Color.FromArgb(20, 20, 20);
+            panelSuggestion.Controls.Add(lblTitre);
+            panelSuggestion.Controls.Add(txtSuggestion);
+            panelSuggestion.Controls.Add(btnEnvoyer);
+            panelSuggestion.Location = new Point(1089, 12);
+            panelSuggestion.Name = "panelSuggestion";
+            panelSuggestion.Size = new Size(250, 120);
+            panelSuggestion.TabIndex = 0;
+            // 
+            // lblTitre
+            // 
+            lblTitre.AutoSize = true;
+            lblTitre.ForeColor = Color.White;
+            lblTitre.Location = new Point(10, 10);
+            lblTitre.Name = "lblTitre";
+            lblTitre.Size = new Size(81, 15);
+            lblTitre.TabIndex = 0;
+            lblTitre.Text = "💡 Suggestion";
+            // 
+            // txtSuggestion
+            // 
+            txtSuggestion.BackColor = Color.Black;
+            txtSuggestion.BorderStyle = BorderStyle.FixedSingle;
+            txtSuggestion.ForeColor = Color.White;
+            txtSuggestion.Location = new Point(10, 40);
+            txtSuggestion.Name = "txtSuggestion";
+            txtSuggestion.Size = new Size(220, 23);
+            txtSuggestion.TabIndex = 1;
+            // 
+            // btnEnvoyer
+            // 
+            btnEnvoyer.BackColor = Color.Red;
+            btnEnvoyer.FlatStyle = FlatStyle.Flat;
+            btnEnvoyer.ForeColor = Color.White;
+            btnEnvoyer.Location = new Point(10, 75);
+            btnEnvoyer.Name = "btnEnvoyer";
+            btnEnvoyer.Size = new Size(100, 25);
+            btnEnvoyer.TabIndex = 2;
+            btnEnvoyer.Text = "Envoyer";
+            btnEnvoyer.UseVisualStyleBackColor = false;
             // 
             // Fenetre_Principale
             // 
@@ -78,6 +112,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(1351, 746);
+            Controls.Add(panelSuggestion);
             Controls.Add(BTN_Recherche);
             Controls.Add(Bar_Recherche);
             Controls.Add(Logo_App);
@@ -86,6 +121,8 @@
             Name = "Fenetre_Principale";
             Text = "HessFlix";
             ((System.ComponentModel.ISupportInitialize)Logo_App).EndInit();
+            panelSuggestion.ResumeLayout(false);
+            panelSuggestion.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -95,5 +132,10 @@
         private PictureBox Logo_App;
         private TextBox Bar_Recherche;
         private Button BTN_Recherche;
+
+        private Panel panelSuggestion;
+        private Label lblTitre;
+        private TextBox txtSuggestion;
+        private Button btnEnvoyer;
     }
 }
