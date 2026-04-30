@@ -30,10 +30,12 @@
             Label_support = new Label();
             Liste_Films = new DataGridView();
             Label_Pub = new DataGridView();
+            pictureBox1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
             panelSuggestion.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Liste_Films).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Label_Pub).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // Logo_App
@@ -178,10 +180,20 @@
             Label_Pub.Size = new Size(273, 565);
             Label_Pub.TabIndex = 8;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(292, 250);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(262, 197);
+            pictureBox1.TabIndex = 9;
+            pictureBox1.TabStop = false;
+            // 
             // Fenetre_Principale
             // 
             BackColor = Color.Black;
             ClientSize = new Size(1573, 798);
+            Controls.Add(pictureBox1);
             Controls.Add(Logo_App);
             Controls.Add(Bar_Recherche);
             Controls.Add(BTN_Recherche);
@@ -200,6 +212,7 @@
             panelSuggestion.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)Liste_Films).EndInit();
             ((System.ComponentModel.ISupportInitialize)Label_Pub).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -225,5 +238,6 @@
         private DataGridView Suggestion_Films_Top_3;
         private TextBox Pseudo_Sugestion;
         private DataGridView Label_Pub;
+        private PictureBox pictureBox1;
     }
 }
