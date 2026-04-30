@@ -188,6 +188,7 @@
             pictureBox1.Size = new Size(262, 197);
             pictureBox1.TabIndex = 9;
             pictureBox1.TabStop = false;
+            pictureBox1.Click += pictureBox1_Click;
             // 
             // Fenetre_Principale
             // 

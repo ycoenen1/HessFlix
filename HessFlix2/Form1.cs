@@ -1,5 +1,6 @@
 ﻿using System.Net;
 using System.Net.Mail;
+using Fenetre_Infos;
 
 namespace HessFlix2
 {
@@ -9,7 +10,7 @@ namespace HessFlix2
         {
             InitializeComponent();
         }
-        
+
 
         private void Bar_Recherche_TextChanged(object sender, EventArgs e)
         {
@@ -68,6 +69,12 @@ namespace HessFlix2
             }
 
 
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            var fenetre = new Fenetre_Infos();
+            fenetre.ShowDialog();
         }
     }
 }
