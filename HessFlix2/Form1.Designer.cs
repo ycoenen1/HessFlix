@@ -27,6 +27,7 @@
             btnEnvoyer = new Button();
             label1 = new Label();
             label2 = new Label();
+            Label_support = new Label();
             ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
             panelSuggestion.SuspendLayout();
             SuspendLayout();
@@ -128,11 +129,24 @@
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label2.ForeColor = Color.White;
-            label2.Location = new Point(1190, 191);
+            label2.Location = new Point(1190, 185);
             label2.Name = "label2";
             label2.Size = new Size(149, 19);
             label2.TabIndex = 5;
             label2.Text = "🌐+18 Langue Dispo";
+            // 
+            // Label_support
+            // 
+            Label_support.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Label_support.AutoSize = true;
+            Label_support.BackColor = Color.Transparent;
+            Label_support.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            Label_support.ForeColor = Color.White;
+            Label_support.Location = new Point(1194, 214);
+            Label_support.Name = "Label_support";
+            Label_support.Size = new Size(129, 19);
+            Label_support.TabIndex = 6;
+            Label_support.Text = "🛠️ Support 24/24";
             // 
             // Fenetre_Principale
             // 
@@ -140,6 +154,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(1351, 746);
+            Controls.Add(Label_support);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(panelSuggestion);
@@ -169,5 +184,6 @@
         private Button btnEnvoyer;
         private Label label1;
         private Label label2;
+        private Label Label_support;
     }
 }
