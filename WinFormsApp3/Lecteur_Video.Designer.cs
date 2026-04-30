@@ -38,6 +38,7 @@
             Button_pause = new Button();
             trackBar2 = new TrackBar();
             labelTime = new Label();
+            exitToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)videoView1).BeginInit();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)trackBar1).BeginInit();
@@ -59,7 +60,7 @@
             // menuStrip1
             // 
             menuStrip1.BackColor = Color.Transparent;
-            menuStrip1.Items.AddRange(new ToolStripItem[] { openToolStripMenuItem, fullscreenToolStripMenuItem1, pisteAudioToolStripMenuItem, sousTitresToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { exitToolStripMenuItem, openToolStripMenuItem, fullscreenToolStripMenuItem1, pisteAudioToolStripMenuItem, sousTitresToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 24);
@@ -149,6 +150,14 @@
             labelTime.Size = new Size(0, 15);
             labelTime.TabIndex = 5;
             // 
+            // exitToolStripMenuItem
+            // 
+            exitToolStripMenuItem.BackColor = Color.DarkRed;
+            exitToolStripMenuItem.Name = "exitToolStripMenuItem";
+            exitToolStripMenuItem.Size = new Size(54, 20);
+            exitToolStripMenuItem.Text = "Retour";
+            exitToolStripMenuItem.Click += this.exitToolStripMenuItem_Click;
+            // 
             // Lecteur
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -190,5 +199,6 @@
         private Button Button_pause;
         private TrackBar trackBar2;
         private Label labelTime;
+        private ToolStripMenuItem exitToolStripMenuItem;
     }
 }

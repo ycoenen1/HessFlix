@@ -68,6 +68,7 @@
             btnRetourArriere.TabIndex = 1;
             btnRetourArriere.Text = "retour";
             btnRetourArriere.UseVisualStyleBackColor = false;
+            btnRetourArriere.Click += btnRetourArriere_Click;
             // 
             // pictureBox1
             // 

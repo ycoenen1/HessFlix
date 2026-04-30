@@ -12,7 +12,6 @@ namespace HessFlix2
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             Application.Run(new Fenetre_Principale());
-            Lecteur_Video.Main(null);
         }
     }
 }

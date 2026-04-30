@@ -21,8 +21,11 @@ namespace WinFormsApp3
         private bool _isDragging = false;
         private Timer _hideTimer;
         private Point _lastMousePos;
+        private Form Form_Info;
+        private Action afficherPrincipale;
+        private Action afficherInfos;
 
-        public Lecteur()
+        public Lecteur(Action afficherPrincipale, Action afficherInfos)
         {
             InitializeComponent();
             Core.Initialize();
@@ -43,7 +46,7 @@ namespace WinFormsApp3
             trackBar1.Value = 50;
             trackBar2.Minimum = 0;
             trackBar2.Maximum = 100;
-            
+
             _mp.Volume = trackBar1.Value;
             Button_pause.Width = 46;
             Button_pause.Height = 46;
@@ -78,6 +81,8 @@ namespace WinFormsApp3
                 }
             };
             mousePollTimer.Start();
+            this.afficherPrincipale = afficherPrincipale;
+            this.afficherInfos = afficherInfos;
         }
 
         private void HideTimer_Tick(object? sender, EventArgs e)
@@ -110,7 +115,9 @@ namespace WinFormsApp3
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            System.Windows.Forms.Application.Exit();
+            afficherPrincipale();
+            afficherInfos();
+            this.Close();
         }
 
         public void ShortcutEvent(object sender, KeyEventArgs e)
@@ -149,7 +156,7 @@ namespace WinFormsApp3
             }
         }
 
-        
+
         public void PlayFile(string file)
         {
             File = file;
@@ -241,7 +248,7 @@ namespace WinFormsApp3
             }
         }
 
-      
+
 
         private void pauseToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -283,7 +290,7 @@ namespace WinFormsApp3
         private void CenterLabelUnderTrackBar()
         {
             labelTime.Left = trackBar2.Left + (trackBar2.Width - labelTime.Width) / 2;
-            labelTime.Top = trackBar2.Bottom - 15; 
+            labelTime.Top = trackBar2.Bottom - 15;
         }
 
 
@@ -303,7 +310,5 @@ namespace WinFormsApp3
             _hideTimer.Stop();
             _hideTimer.Start();
         }
-
-       
     }
 }

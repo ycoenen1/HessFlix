@@ -1,9 +1,11 @@
-﻿using System.Net;
+﻿
+using System.Net;
 using System.Net.Mail;
-using Fenetre_Infos;
+using WinFormsApp3;
 
 namespace HessFlix2
 {
+    using Fenetre_Infos;
     public partial class Fenetre_Principale : Form
     {
         public Fenetre_Principale()
@@ -73,7 +75,7 @@ namespace HessFlix2
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-            var fenetre = new Fenetre_Infos();
+            Fenetre_Infos fenetre = new Fenetre_Infos(this);
             fenetre.ShowDialog();
         }
     }
