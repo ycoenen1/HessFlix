@@ -29,6 +29,7 @@
             Label_support = new Label();
             Liste_Films = new DataGridView();
             Suggestion_Films_Top_3 = new DataGridView();
+            Pseudo_Sugestion = new TextBox();
             ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
             panelSuggestion.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Liste_Films).BeginInit();
@@ -73,6 +74,7 @@
             // 
             panelSuggestion.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             panelSuggestion.BackColor = Color.FromArgb(20, 20, 20);
+            panelSuggestion.Controls.Add(Pseudo_Sugestion);
             panelSuggestion.Controls.Add(lblTitre);
             panelSuggestion.Controls.Add(txtSuggestion);
             panelSuggestion.Controls.Add(btnEnvoyer);
@@ -106,7 +108,7 @@
             btnEnvoyer.BackColor = Color.Red;
             btnEnvoyer.FlatStyle = FlatStyle.Flat;
             btnEnvoyer.ForeColor = Color.White;
-            btnEnvoyer.Location = new Point(10, 75);
+            btnEnvoyer.Location = new Point(130, 72);
             btnEnvoyer.Name = "btnEnvoyer";
             btnEnvoyer.Size = new Size(100, 25);
             btnEnvoyer.TabIndex = 2;
@@ -163,6 +165,17 @@
             Suggestion_Films_Top_3.Size = new Size(250, 480);
             Suggestion_Films_Top_3.TabIndex = 8;
             // 
+            // Pseudo_Sugestion
+            // 
+            Pseudo_Sugestion.BackColor = Color.Black;
+            Pseudo_Sugestion.BorderStyle = BorderStyle.FixedSingle;
+            Pseudo_Sugestion.ForeColor = Color.White;
+            Pseudo_Sugestion.Location = new Point(10, 72);
+            Pseudo_Sugestion.Name = "Pseudo_Sugestion";
+            Pseudo_Sugestion.Size = new Size(105, 23);
+            Pseudo_Sugestion.TabIndex = 3;
+            Pseudo_Sugestion.PlaceholderText = "Pseudo";
+            // 
             // Fenetre_Principale
             // 
             BackColor = Color.Black;
@@ -208,5 +221,6 @@
 
         private DataGridView Liste_Films;
         private DataGridView Suggestion_Films_Top_3;
+        private TextBox Pseudo_Sugestion;
     }
 }
