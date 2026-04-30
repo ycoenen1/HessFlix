@@ -29,11 +29,11 @@
             label2 = new Label();
             Label_support = new Label();
             Liste_Films = new DataGridView();
-            Suggestion_Films_Top_3 = new DataGridView();
+            Label_Pub = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
             panelSuggestion.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Liste_Films).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)Suggestion_Films_Top_3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Label_Pub).BeginInit();
             SuspendLayout();
             // 
             // Logo_App
@@ -52,7 +52,7 @@
             Bar_Recherche.BackColor = Color.FromArgb(25, 25, 25);
             Bar_Recherche.BorderStyle = BorderStyle.FixedSingle;
             Bar_Recherche.ForeColor = Color.White;
-            Bar_Recherche.Location = new Point(419, 38);
+            Bar_Recherche.Location = new Point(530, 38);
             Bar_Recherche.Name = "Bar_Recherche";
             Bar_Recherche.PlaceholderText = "Choisir un Film, une Série,...";
             Bar_Recherche.Size = new Size(400, 23);
@@ -64,7 +64,7 @@
             BTN_Recherche.BackColor = Color.Black;
             BTN_Recherche.FlatStyle = FlatStyle.Flat;
             BTN_Recherche.ForeColor = Color.White;
-            BTN_Recherche.Location = new Point(892, 35);
+            BTN_Recherche.Location = new Point(1003, 35);
             BTN_Recherche.Name = "BTN_Recherche";
             BTN_Recherche.Size = new Size(120, 25);
             BTN_Recherche.TabIndex = 2;
@@ -79,7 +79,7 @@
             panelSuggestion.Controls.Add(lblTitre);
             panelSuggestion.Controls.Add(txtSuggestion);
             panelSuggestion.Controls.Add(btnEnvoyer);
-            panelSuggestion.Location = new Point(1080, 12);
+            panelSuggestion.Location = new Point(1303, 12);
             panelSuggestion.Name = "panelSuggestion";
             panelSuggestion.Size = new Size(250, 120);
             panelSuggestion.TabIndex = 3;
@@ -134,7 +134,7 @@
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.ForeColor = Color.White;
-            label1.Location = new Point(1150, 140);
+            label1.Location = new Point(1373, 140);
             label1.Name = "label1";
             label1.Size = new Size(100, 15);
             label1.TabIndex = 4;
@@ -145,7 +145,7 @@
             label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label2.AutoSize = true;
             label2.ForeColor = Color.White;
-            label2.Location = new Point(1150, 165);
+            label2.Location = new Point(1373, 165);
             label2.Name = "label2";
             label2.Size = new Size(89, 15);
             label2.TabIndex = 5;
@@ -156,7 +156,7 @@
             Label_support.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Label_support.AutoSize = true;
             Label_support.ForeColor = Color.White;
-            Label_support.Location = new Point(1150, 190);
+            Label_support.Location = new Point(1373, 190);
             Label_support.Name = "Label_support";
             Label_support.Size = new Size(96, 15);
             Label_support.TabIndex = 6;
@@ -167,21 +167,21 @@
             Liste_Films.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             Liste_Films.Location = new Point(12, 120);
             Liste_Films.Name = "Liste_Films";
-            Liste_Films.Size = new Size(1000, 580);
+            Liste_Films.Size = new Size(1223, 628);
             Liste_Films.TabIndex = 7;
             // 
-            // Suggestion_Films_Top_3
+            // Label_Pub
             // 
-            Suggestion_Films_Top_3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            Suggestion_Films_Top_3.Location = new Point(1080, 220);
-            Suggestion_Films_Top_3.Name = "Suggestion_Films_Top_3";
-            Suggestion_Films_Top_3.Size = new Size(250, 480);
-            Suggestion_Films_Top_3.TabIndex = 8;
+            Label_Pub.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            Label_Pub.Location = new Point(1303, 220);
+            Label_Pub.Name = "Label_Pub";
+            Label_Pub.Size = new Size(250, 528);
+            Label_Pub.TabIndex = 8;
             // 
             // Fenetre_Principale
             // 
             BackColor = Color.Black;
-            ClientSize = new Size(1350, 750);
+            ClientSize = new Size(1573, 798);
             Controls.Add(Logo_App);
             Controls.Add(Bar_Recherche);
             Controls.Add(BTN_Recherche);
@@ -190,7 +190,7 @@
             Controls.Add(label2);
             Controls.Add(Label_support);
             Controls.Add(Liste_Films);
-            Controls.Add(Suggestion_Films_Top_3);
+            Controls.Add(Label_Pub);
             ForeColor = Color.White;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Fenetre_Principale";
@@ -199,7 +199,7 @@
             panelSuggestion.ResumeLayout(false);
             panelSuggestion.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)Liste_Films).EndInit();
-            ((System.ComponentModel.ISupportInitialize)Suggestion_Films_Top_3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Label_Pub).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -224,5 +224,6 @@
         private DataGridView Liste_Films;
         private DataGridView Suggestion_Films_Top_3;
         private TextBox Pseudo_Sugestion;
+        private DataGridView Label_Pub;
     }
 }
