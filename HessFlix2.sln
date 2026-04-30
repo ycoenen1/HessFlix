@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36203.30 d17.14
+VisualStudioVersion = 17.14.36203.30
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fenetre_Principale", "HessFlix2\Fenetre_Principale.csproj", "{E4D1E559-BA79-4DDA-A3F4-0F1B7AEE9FD6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fenetre_Infos", "Fenetre_Infos\Fenetre_Infos.csproj", "{4B951132-47B1-43A1-ADF5-37D268BA2814}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fenetre_Video", "WinFormsApp3\Fenetre_Video.csproj", "{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{4B951132-47B1-43A1-ADF5-37D268BA2814}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4B951132-47B1-43A1-ADF5-37D268BA2814}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4B951132-47B1-43A1-ADF5-37D268BA2814}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98D1C60D-8F9A-4C4B-8825-5087FCA027EE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

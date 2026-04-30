@@ -52,6 +52,7 @@
             lancerLecture.TabIndex = 0;
             lancerLecture.Text = "Lancer le film";
             lancerLecture.UseVisualStyleBackColor = false;
+            lancerLecture.Click += lancerLecture_Click;
             // 
             // btnRetourArriere
             // 
