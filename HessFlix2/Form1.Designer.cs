@@ -165,7 +165,7 @@
             // Liste_Films
             // 
             Liste_Films.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            Liste_Films.Location = new Point(12, 120);
+            Liste_Films.Location = new Point(12, 140);
             Liste_Films.Name = "Liste_Films";
             Liste_Films.Size = new Size(1223, 628);
             Liste_Films.TabIndex = 7;
@@ -173,9 +173,9 @@
             // Label_Pub
             // 
             Label_Pub.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            Label_Pub.Location = new Point(1303, 220);
+            Label_Pub.Location = new Point(1288, 221);
             Label_Pub.Name = "Label_Pub";
-            Label_Pub.Size = new Size(250, 528);
+            Label_Pub.Size = new Size(273, 565);
             Label_Pub.TabIndex = 8;
             // 
             // Fenetre_Principale
