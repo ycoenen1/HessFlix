@@ -21,6 +21,7 @@
             Bar_Recherche = new TextBox();
             BTN_Recherche = new Button();
             panelSuggestion = new Panel();
+            Pseudo_Sugestion = new TextBox();
             lblTitre = new Label();
             txtSuggestion = new TextBox();
             btnEnvoyer = new Button();
@@ -29,7 +30,6 @@
             Label_support = new Label();
             Liste_Films = new DataGridView();
             Suggestion_Films_Top_3 = new DataGridView();
-            Pseudo_Sugestion = new TextBox();
             ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
             panelSuggestion.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Liste_Films).BeginInit();
@@ -54,6 +54,7 @@
             Bar_Recherche.ForeColor = Color.White;
             Bar_Recherche.Location = new Point(419, 38);
             Bar_Recherche.Name = "Bar_Recherche";
+            Bar_Recherche.PlaceholderText = "Choisir un Film, une Série,...";
             Bar_Recherche.Size = new Size(400, 23);
             Bar_Recherche.TabIndex = 1;
             // 
@@ -83,6 +84,17 @@
             panelSuggestion.Size = new Size(250, 120);
             panelSuggestion.TabIndex = 3;
             // 
+            // Pseudo_Sugestion
+            // 
+            Pseudo_Sugestion.BackColor = Color.Black;
+            Pseudo_Sugestion.BorderStyle = BorderStyle.FixedSingle;
+            Pseudo_Sugestion.ForeColor = Color.White;
+            Pseudo_Sugestion.Location = new Point(10, 72);
+            Pseudo_Sugestion.Name = "Pseudo_Sugestion";
+            Pseudo_Sugestion.PlaceholderText = "Pseudo";
+            Pseudo_Sugestion.Size = new Size(105, 23);
+            Pseudo_Sugestion.TabIndex = 3;
+            // 
             // lblTitre
             // 
             lblTitre.AutoSize = true;
@@ -100,6 +112,7 @@
             txtSuggestion.ForeColor = Color.White;
             txtSuggestion.Location = new Point(10, 40);
             txtSuggestion.Name = "txtSuggestion";
+            txtSuggestion.PlaceholderText = "Films / Serie / Vidéo";
             txtSuggestion.Size = new Size(220, 23);
             txtSuggestion.TabIndex = 1;
             // 
@@ -164,17 +177,6 @@
             Suggestion_Films_Top_3.Name = "Suggestion_Films_Top_3";
             Suggestion_Films_Top_3.Size = new Size(250, 480);
             Suggestion_Films_Top_3.TabIndex = 8;
-            // 
-            // Pseudo_Sugestion
-            // 
-            Pseudo_Sugestion.BackColor = Color.Black;
-            Pseudo_Sugestion.BorderStyle = BorderStyle.FixedSingle;
-            Pseudo_Sugestion.ForeColor = Color.White;
-            Pseudo_Sugestion.Location = new Point(10, 72);
-            Pseudo_Sugestion.Name = "Pseudo_Sugestion";
-            Pseudo_Sugestion.Size = new Size(105, 23);
-            Pseudo_Sugestion.TabIndex = 3;
-            Pseudo_Sugestion.PlaceholderText = "Pseudo";
             // 
             // Fenetre_Principale
             // 

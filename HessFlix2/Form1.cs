@@ -9,6 +9,7 @@ namespace HessFlix2
         {
             InitializeComponent();
         }
+        
 
         private void Bar_Recherche_TextChanged(object sender, EventArgs e)
         {
@@ -64,6 +65,8 @@ namespace HessFlix2
             {
                 MessageBox.Show("Erreur envoi mail : " + ex.Message);
             }
+
+
         }
     }
 }
