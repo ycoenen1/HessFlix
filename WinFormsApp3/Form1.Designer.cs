@@ -1,6 +1,6 @@
 ﻿namespace WinFormsApp3
 {
-    partial class Form1
+    partial class Lecteur
     {
         /// <summary>
         ///  Required designer variable.
@@ -27,7 +27,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Lecteur));
             videoView1 = new LibVLCSharp.WinForms.VideoView();
             menuStrip1 = new MenuStrip();
             openToolStripMenuItem = new ToolStripMenuItem();
@@ -51,7 +51,7 @@
             videoView1.Location = new Point(0, 27);
             videoView1.MediaPlayer = null;
             videoView1.Name = "videoView1";
-            videoView1.Size = new Size(800, 379);
+            videoView1.Size = new Size(800, 334);
             videoView1.TabIndex = 0;
             videoView1.Text = "videoView1";
             videoView1.MouseMove += Form1_MouseMove;
@@ -88,7 +88,6 @@
             pisteAudioToolStripMenuItem.Name = "pisteAudioToolStripMenuItem";
             pisteAudioToolStripMenuItem.Size = new Size(79, 20);
             pisteAudioToolStripMenuItem.Text = "Piste Audio";
-            pisteAudioToolStripMenuItem.Click += pisteAudioToolStripMenuItem_Click;
             // 
             // sousTitresToolStripMenuItem
             // 
@@ -96,7 +95,6 @@
             sousTitresToolStripMenuItem.Name = "sousTitresToolStripMenuItem";
             sousTitresToolStripMenuItem.Size = new Size(64, 20);
             sousTitresToolStripMenuItem.Text = "Subtitles";
-            sousTitresToolStripMenuItem.Click += sousTitresToolStripMenuItem_Click;
             // 
             // trackBar1
             // 
@@ -151,7 +149,7 @@
             labelTime.Size = new Size(0, 15);
             labelTime.TabIndex = 5;
             // 
-            // Form1
+            // Lecteur
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -166,8 +164,8 @@
             ForeColor = SystemColors.ControlLightLight;
             KeyPreview = true;
             MainMenuStrip = menuStrip1;
-            Name = "Form1";
-            Text = "Form1";
+            Name = "Lecteur";
+            Text = "Lecteur Vidéo";
             TopMost = true;
             MouseMove += Form1_MouseMove;
             Resize += Form1_Resize;
@@ -188,7 +186,6 @@
         private ToolStripMenuItem openToolStripMenuItem;
         private ToolStripMenuItem pisteAudioToolStripMenuItem;
         private ToolStripMenuItem sousTitresToolStripMenuItem;
-        private ToolStripMenuItem pauseToolStripMenuItem;
         private TrackBar trackBar1;
         private Button Button_pause;
         private TrackBar trackBar2;

@@ -1,14 +1,12 @@
 namespace WinFormsApp3
 {
     using LibVLCSharp.Shared;
-    using LibVLCSharp.WinForms;
     using System;
     using System.Diagnostics;
     using System.Drawing;
     using System.Windows.Forms;
-    using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
-    public partial class Form1 : Form
+    public partial class Lecteur : Form
     {
         public LibVLC _libVLC;
         public MediaPlayer _mp;
@@ -24,7 +22,7 @@ namespace WinFormsApp3
         private Timer _hideTimer;
         private Point _lastMousePos;
 
-        public Form1()
+        public Lecteur()
         {
             InitializeComponent();
             Core.Initialize();
@@ -50,7 +48,7 @@ namespace WinFormsApp3
             Button_pause.Width = 46;
             Button_pause.Height = 46;
             Button_pause.BringToFront();
-            string logoPath = Path.Combine(Application.StartupPath, "logo.png");
+            string logoPath = Path.Combine(System.Windows.Forms.Application.StartupPath, "logo.png");
             //button1.BackgroundImage = Image.FromFile(logoPath);
             trackBar1.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             trackBar2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -112,7 +110,7 @@ namespace WinFormsApp3
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            System.Windows.Forms.Application.Exit();
         }
 
         public void ShortcutEvent(object sender, KeyEventArgs e)
@@ -158,10 +156,71 @@ namespace WinFormsApp3
             media = new Media(_libVLC, File);
 
             _mp.Play(media);
+            Timer timer = new Timer { Interval = 2000 };
+            timer.Tick += (s, e) =>
+            {
+                timer.Stop();
+                FillSubtitlesMenu(sousTitresToolStripMenuItem);
+                FillAudioMenu(pisteAudioToolStripMenuItem);
+            };
+            timer.Start();
             _timer.Start();
             _hideTimer.Start();
             Playing = true;
 
+        }
+
+        private void FillSubtitlesMenu(ToolStripMenuItem subtitlesMenu)
+        {
+            subtitlesMenu.DropDownItems.Clear();
+            media.AddOption(":freetype-rel-fontsize=10");
+
+            var tracks = _mp.SpuDescription;
+            foreach (var track in tracks)
+            {
+                var item = new ToolStripMenuItem(track.Name)
+                {
+                    Tag = track.Id
+                };
+                item.Click += ChangeSubtitle;
+                subtitlesMenu.DropDownItems.Add(item);
+            }
+
+        }
+
+        private void ChangeSubtitle(object sender, EventArgs e)
+        {
+            if (sender is ToolStripMenuItem item && item.Tag is int trackId)
+            {
+                bool test = _mp.SetSpu(trackId);
+                Debug.WriteLine(test);
+            }
+        }
+
+        private void FillAudioMenu(ToolStripMenuItem AudioMenu)
+        {
+            AudioMenu.DropDownItems.Clear();
+
+            var tracks = _mp.AudioTrackDescription;
+            Debug.WriteLine(tracks);
+            foreach (var track in tracks)
+            {
+                var item = new ToolStripMenuItem(track.Name)
+                {
+                    Tag = track.Id
+                };
+                item.Click += ChangeAudio;
+                AudioMenu.DropDownItems.Add(item);
+            }
+        }
+
+        private void ChangeAudio(object? sender, EventArgs e)
+        {
+            if (sender is ToolStripMenuItem item && item.Tag is int trackId)
+            {
+                bool test = _mp.SetAudioTrack(trackId);
+                Debug.WriteLine(test);
+            }
         }
 
         private void fullscreenToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -182,34 +241,7 @@ namespace WinFormsApp3
             }
         }
 
-        private void sousTitresToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            _mp.AddSlave(MediaSlaveType.Subtitle, File, true);
-            media.AddOption(":freetype-rel-fontsize=10");
-        }
-
-        private void pisteAudioToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-            foreach (var track in media.Tracks)
-            {
-                switch (track.TrackType)
-                {
-                    case TrackType.Audio:
-                        Debug.WriteLine("Audio track");
-                        Debug.WriteLine($"{nameof(track.Data.Audio.Channels)}: {track.Data.Audio.Channels}");
-                        Debug.WriteLine($"{nameof(track.Data.Audio.Rate)}: {track.Data.Audio.Rate}");
-                        break;
-                    case TrackType.Video:
-                        Debug.WriteLine("Video track");
-                        Debug.WriteLine($"{nameof(track.Data.Video.FrameRateNum)}: {track.Data.Video.FrameRateNum}");
-                        Debug.WriteLine($"{nameof(track.Data.Video.FrameRateDen)}: {track.Data.Video.FrameRateDen}");
-                        Debug.WriteLine($"{nameof(track.Data.Video.Height)}: {track.Data.Video.Height}");
-                        Debug.WriteLine($"{nameof(track.Data.Video.Width)}: {track.Data.Video.Width}");
-                        break;
-                }
-            }
-        }
+      
 
         private void pauseToolStripMenuItem_Click(object sender, EventArgs e)
         {
