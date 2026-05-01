@@ -41,7 +41,7 @@
             // Logo_App
             // 
             Logo_App.Image = (Image)resources.GetObject("Logo_App.Image");
-            Logo_App.Location = new Point(12, 12);
+            Logo_App.Location = new Point(12, 22);
             Logo_App.Name = "Logo_App";
             Logo_App.Size = new Size(361, 97);
             Logo_App.SizeMode = PictureBoxSizeMode.AutoSize;
@@ -54,10 +54,10 @@
             Bar_Recherche.BackColor = Color.FromArgb(25, 25, 25);
             Bar_Recherche.BorderStyle = BorderStyle.FixedSingle;
             Bar_Recherche.ForeColor = Color.White;
-            Bar_Recherche.Location = new Point(530, 38);
+            Bar_Recherche.Location = new Point(424, 52);
             Bar_Recherche.Name = "Bar_Recherche";
             Bar_Recherche.PlaceholderText = "Choisir un Film, une Série,...";
-            Bar_Recherche.Size = new Size(400, 23);
+            Bar_Recherche.Size = new Size(400, 27);
             Bar_Recherche.TabIndex = 1;
             // 
             // BTN_Recherche
@@ -66,9 +66,9 @@
             BTN_Recherche.BackColor = Color.Black;
             BTN_Recherche.FlatStyle = FlatStyle.Flat;
             BTN_Recherche.ForeColor = Color.White;
-            BTN_Recherche.Location = new Point(1003, 35);
+            BTN_Recherche.Location = new Point(899, 49);
             BTN_Recherche.Name = "BTN_Recherche";
-            BTN_Recherche.Size = new Size(120, 25);
+            BTN_Recherche.Size = new Size(120, 30);
             BTN_Recherche.TabIndex = 2;
             BTN_Recherche.Text = "Rechercher";
             BTN_Recherche.UseVisualStyleBackColor = false;
@@ -81,7 +81,7 @@
             panelSuggestion.Controls.Add(lblTitre);
             panelSuggestion.Controls.Add(txtSuggestion);
             panelSuggestion.Controls.Add(btnEnvoyer);
-            panelSuggestion.Location = new Point(1303, 12);
+            panelSuggestion.Location = new Point(1072, 22);
             panelSuggestion.Name = "panelSuggestion";
             panelSuggestion.Size = new Size(250, 120);
             panelSuggestion.TabIndex = 3;
@@ -94,7 +94,7 @@
             Pseudo_Sugestion.Location = new Point(10, 72);
             Pseudo_Sugestion.Name = "Pseudo_Sugestion";
             Pseudo_Sugestion.PlaceholderText = "Pseudo";
-            Pseudo_Sugestion.Size = new Size(105, 23);
+            Pseudo_Sugestion.Size = new Size(105, 27);
             Pseudo_Sugestion.TabIndex = 3;
             // 
             // lblTitre
@@ -103,7 +103,7 @@
             lblTitre.ForeColor = Color.White;
             lblTitre.Location = new Point(10, 10);
             lblTitre.Name = "lblTitre";
-            lblTitre.Size = new Size(81, 15);
+            lblTitre.Size = new Size(108, 20);
             lblTitre.TabIndex = 0;
             lblTitre.Text = "💡 Suggestion";
             // 
@@ -115,7 +115,7 @@
             txtSuggestion.Location = new Point(10, 40);
             txtSuggestion.Name = "txtSuggestion";
             txtSuggestion.PlaceholderText = "Films / Serie / Vidéo";
-            txtSuggestion.Size = new Size(220, 23);
+            txtSuggestion.Size = new Size(220, 27);
             txtSuggestion.TabIndex = 1;
             // 
             // btnEnvoyer
@@ -136,9 +136,9 @@
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.ForeColor = Color.White;
-            label1.Location = new Point(1373, 140);
+            label1.Location = new Point(1141, 145);
             label1.Name = "label1";
-            label1.Size = new Size(100, 15);
+            label1.Size = new Size(131, 20);
             label1.TabIndex = 4;
             label1.Text = "🔥 11,1M visiteurs";
             // 
@@ -147,9 +147,9 @@
             label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label2.AutoSize = true;
             label2.ForeColor = Color.White;
-            label2.Location = new Point(1373, 165);
+            label2.Location = new Point(1141, 170);
             label2.Name = "label2";
-            label2.Size = new Size(89, 15);
+            label2.Size = new Size(118, 20);
             label2.TabIndex = 5;
             label2.Text = "🌐 +18 Langues";
             // 
@@ -158,34 +158,38 @@
             Label_support.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Label_support.AutoSize = true;
             Label_support.ForeColor = Color.White;
-            Label_support.Location = new Point(1373, 190);
+            Label_support.Location = new Point(1141, 195);
             Label_support.Name = "Label_support";
-            Label_support.Size = new Size(96, 15);
+            Label_support.Size = new Size(129, 20);
             Label_support.TabIndex = 6;
             Label_support.Text = "🛠️ Support 24/24";
             // 
             // Liste_Films
             // 
             Liste_Films.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            Liste_Films.Location = new Point(12, 140);
+            Liste_Films.ColumnHeadersHeight = 29;
+            Liste_Films.Location = new Point(27, 159);
             Liste_Films.Name = "Liste_Films";
-            Liste_Films.Size = new Size(1223, 628);
+            Liste_Films.RowHeadersWidth = 51;
+            Liste_Films.Size = new Size(1007, 504);
             Liste_Films.TabIndex = 7;
             // 
             // Label_Pub
             // 
             Label_Pub.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            Label_Pub.Location = new Point(1288, 221);
+            Label_Pub.ColumnHeadersHeight = 29;
+            Label_Pub.Location = new Point(1049, 222);
             Label_Pub.Name = "Label_Pub";
-            Label_Pub.Size = new Size(273, 565);
+            Label_Pub.RowHeadersWidth = 51;
+            Label_Pub.Size = new Size(273, 441);
             Label_Pub.TabIndex = 8;
             // 
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(292, 250);
+            pictureBox1.Location = new Point(52, 174);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(262, 197);
+            pictureBox1.Size = new Size(119, 138);
             pictureBox1.TabIndex = 9;
             pictureBox1.TabStop = false;
             pictureBox1.Click += pictureBox1_Click;
@@ -193,7 +197,7 @@
             // Fenetre_Principale
             // 
             BackColor = Color.Black;
-            ClientSize = new Size(1573, 798);
+            ClientSize = new Size(1357, 674);
             Controls.Add(pictureBox1);
             Controls.Add(Logo_App);
             Controls.Add(Bar_Recherche);

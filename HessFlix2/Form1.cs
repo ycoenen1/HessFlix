@@ -10,7 +10,10 @@ namespace HessFlix2
     {
         public Fenetre_Principale()
         {
+
             InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
+            this.FormBorderStyle = FormBorderStyle.None;
         }
 
 
@@ -72,6 +75,7 @@ namespace HessFlix2
 
 
         }
+
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
