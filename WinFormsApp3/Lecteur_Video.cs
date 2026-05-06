@@ -232,11 +232,21 @@ namespace WinFormsApp3
 
         private void fullscreenToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            menuStrip1.Visible = false;
-            videoView1.Location = new Point(0, 0);
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.WindowState = FormWindowState.Maximized;
-            FullScreen = true;
+            if (!FullScreen)
+            {
+                videoView1.Location = new Point(0, 0);
+                this.WindowState = FormWindowState.Maximized;
+                FullScreen = true;
+            }
+            else
+            {
+                this.WindowState = FormWindowState.Normal;
+                this.Size = FormSize;
+                videoView1.Size = VideoSize;
+                videoView1.Location = VideoLocation;
+                FullScreen = false;
+            }
+
         }
 
         private void openToolStripMenuItem_Click(object sender, EventArgs e)
@@ -309,6 +319,12 @@ namespace WinFormsApp3
             Button_pause.Visible = true;
             _hideTimer.Stop();
             _hideTimer.Start();
+        }
+
+        private void Lecteur_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            afficherPrincipale();
+            afficherInfos();
         }
     }
 }
