@@ -16,7 +16,6 @@ namespace WinFormsApp3
         public Size VideoSize;
         public Size FormSize;
         public Point VideoLocation;
-        public string File;
         public Timer _timer;
         private bool _isDragging = false;
         private Timer _hideTimer;
@@ -159,11 +158,18 @@ namespace WinFormsApp3
 
         public void PlayFile(string file)
         {
-            File = file;
-            media = new Media(_libVLC, File);
-
+            
+            media = new Media(_libVLC, file);
             _mp.Play(media);
-            Timer timer = new Timer { Interval = 2000 };
+            if (File.Exists("C:\\Users\\sdevilliers\\Videos\\test.txt"))
+            {
+                StreamReader sr = new StreamReader("C:\\Users\\sdevilliers\\Videos\\test.txt");
+                var temps = sr.ReadToEnd();
+                _mp.Time = long.Parse(temps);
+            }
+
+
+                Timer timer = new Timer { Interval = 2000 };
             timer.Tick += (s, e) =>
             {
                 timer.Stop();
@@ -323,8 +329,11 @@ namespace WinFormsApp3
 
         private void Lecteur_FormClosing(object sender, FormClosingEventArgs e)
         {
-            afficherPrincipale();
-            afficherInfos();
+            StreamWriter sw = new StreamWriter("C:\\Users\\sdevilliers\\Videos\\test.txt");
+            sw.WriteLine(_mp.Time.ToString());
+            sw.Close();
+            //afficherPrincipale();
+            //afficherInfos();
         }
     }
 }
