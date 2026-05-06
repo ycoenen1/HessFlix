@@ -609,6 +609,7 @@
             pictureBox36.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox36.TabIndex = 48;
             pictureBox36.TabStop = false;
+            pictureBox36.Click += pictureBox36_Click;
             // 
             // pictureBox37
             // 

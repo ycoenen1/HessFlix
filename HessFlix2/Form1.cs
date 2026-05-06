@@ -78,10 +78,12 @@ namespace HessFlix2
         }
 
 
-        private void pictureBox1_Click(object sender, EventArgs e)
+        private void pictureBox36_Click(object sender, EventArgs e)
         {
             Fenetre_Infos fenetre = new Fenetre_Infos(this);
             fenetre.ShowDialog();
         }
+
+
     }
 }
