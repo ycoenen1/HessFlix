@@ -13,7 +13,8 @@ namespace HessFlix2
 
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
-            this.FormBorderStyle = FormBorderStyle.None;
+
+
         }
 
 
