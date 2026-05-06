@@ -121,13 +121,16 @@
   <data name="ChatGPT Image 23 avr. 2026, 09_45_18" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ChatGPT Image 23 avr. 2026, 09_45_18.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="1900x1900-000000-80-0-0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\1900x1900-000000-80-0-0.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="desktop-wallpaper-twista-tiled-lil-troy" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\desktop-wallpaper-twista-tiled-lil-troy.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="23 avr. 2026, 09_47_45" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\23 avr. 2026, 09_47_45.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="1900x1900-000000-80-0-0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1900x1900-000000-80-0-0.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="taupe-dessin-839a6444" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\taupe-dessin-839a6444.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>
