@@ -99,5 +99,15 @@ namespace Fenetre_Principale.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap taupe_dessin_839a6444 {
+            get {
+                object obj = ResourceManager.GetObject("taupe-dessin-839a6444", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }
