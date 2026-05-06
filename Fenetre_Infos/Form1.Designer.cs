@@ -116,15 +116,18 @@
             textBoxResume.Location = new Point(60, 332);
             textBoxResume.Multiline = true;
             textBoxResume.Name = "textBoxResume";
+            textBoxResume.ReadOnly = true;
             textBoxResume.Size = new Size(291, 72);
             textBoxResume.TabIndex = 6;
             // 
             // textBox1
             // 
             textBox1.BackColor = Color.Black;
+            textBox1.ForeColor = Color.White;
             textBox1.Location = new Point(394, 347);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
+            textBox1.ReadOnly = true;
             textBox1.Size = new Size(301, 60);
             textBox1.TabIndex = 7;
             // 
