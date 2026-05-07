@@ -19,33 +19,22 @@ namespace Fenetre_Infos
             InitializeComponent();
             form_principale = principale;
 
-            var media = new Media(new LibVLC(), "C:\\Temp\\Action_ou_Vrit.mp4");
-            media.Parse(MediaParseOptions.ParseLocal);
+    
 
 
 
             FilmInfos lesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
 
-            string jsonString = File.ReadAllText("C:\\Temp\\Films.json");
+       
+
+            labelNom.Text = lesFilms.films[0].titre;
+            labelAuteur.Text = lesFilms.films[0].realisateur;
+            labelDate.Text = lesFilms.films[0].date_de_sortie;
+            textBoxResume.Text = lesFilms.films[0].resume;
+            textBox1.Text = string.Join(", ", lesFilms.films[0].acteurs);
 
 
-            using JsonDocument doc = JsonDocument.Parse(jsonString);
-            JsonElement root = doc.RootElement;
-
-
-            JsonElement Film = root.GetProperty("films")[0];
-
-
-            labelNom.Text = Film.GetProperty("titre").GetString();
-            labelDate.Text = Film.GetProperty("date_de_sortie").GetString();
-            labelAuteur.Text = Film.GetProperty("realisateur").GetString();
-            textBoxResume.Text = Film.GetProperty("resume").GetString();
-            var acteurs = Film.GetProperty("acteurs");
-            for ( int i = 0; i < acteurs.GetArrayLength(); i++)
-            {
-                textBox1.Text += acteurs[i].GetString() + Environment.NewLine;
-            }   
-            //pictureBox1.Image
+            pictureBox1.Load(lesFilms.films[0].image);
 
 
 

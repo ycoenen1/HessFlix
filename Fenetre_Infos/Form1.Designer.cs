@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fenetre_Infos));
             lancerLecture = new Button();
             btnRetourArriere = new Button();
@@ -77,6 +76,7 @@
             pictureBox1.Location = new Point(8, 9);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(1239, 229);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.TabIndex = 2;
             pictureBox1.TabStop = false;
             // 
@@ -112,29 +112,29 @@
             // 
             textBoxResume.BackColor = Color.Black;
             textBoxResume.ForeColor = Color.White;
-            textBoxResume.Location = new Point(60, 332);
+            textBoxResume.Location = new Point(631, 270);
             textBoxResume.Multiline = true;
             textBoxResume.Name = "textBoxResume";
             textBoxResume.ReadOnly = true;
-            textBoxResume.Size = new Size(291, 145);
+            textBoxResume.Size = new Size(585, 271);
             textBoxResume.TabIndex = 6;
             // 
             // textBox1
             // 
             textBox1.BackColor = Color.Black;
             textBox1.ForeColor = Color.White;
-            textBox1.Location = new Point(394, 347);
+            textBox1.Location = new Point(60, 345);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
             textBox1.ReadOnly = true;
-            textBox1.Size = new Size(301, 130);
+            textBox1.Size = new Size(301, 48);
             textBox1.TabIndex = 7;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.ForeColor = Color.White;
-            label1.Location = new Point(394, 329);
+            label1.Location = new Point(60, 327);
             label1.Name = "label1";
             label1.Size = new Size(47, 15);
             label1.TabIndex = 8;
@@ -144,7 +144,7 @@
             // 
             label2.AutoSize = true;
             label2.ForeColor = Color.White;
-            label2.Location = new Point(60, 314);
+            label2.Location = new Point(631, 252);
             label2.Name = "label2";
             label2.Size = new Size(49, 15);
             label2.TabIndex = 9;
