@@ -12,8 +12,9 @@ namespace Fenetre_Infos
 
         Form form_principale;
         Lecteur fenetre;
+        private object value;
 
-        public Fenetre_Infos(Form principale)
+        public Fenetre_Infos(Form principale, string? titreFilm)
         {
 
             InitializeComponent();
@@ -39,6 +40,12 @@ namespace Fenetre_Infos
 
 
         }
+
+        public Fenetre_Infos(object value)
+        {
+            this.value = value;
+        }
+
         private void lancerLecture_Click(object sender, EventArgs e)
         {
             fenetre = new Lecteur(afficherPrincipale, this.Show);
