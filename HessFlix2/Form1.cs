@@ -13,6 +13,7 @@ namespace HessFlix2
 
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
+            pictureBox36.Tag = "Action ou Vérité";
 
 
         }
@@ -79,10 +80,13 @@ namespace HessFlix2
 
         private void pictureBox36_Click(object sender, EventArgs e)
         {
-            Fenetre_Infos fenetre = new Fenetre_Infos(this);
-           
-            fenetre.ShowDialog();
+            PictureBox pb = (PictureBox)sender;
 
+            string titreFilm = pb.Tag?.ToString();
+
+            Fenetre_Infos fenetre = new Fenetre_Infos(this, titreFilm);
+
+            fenetre.ShowDialog();
         }
 
 
