@@ -81,11 +81,10 @@
             // 
             // labelNom
             // 
-            labelNom.AutoSize = true;
             labelNom.ForeColor = Color.White;
             labelNom.Location = new Point(60, 252);
             labelNom.Name = "labelNom";
-            labelNom.Size = new Size(73, 15);
+            labelNom.Size = new Size(232, 15);
             labelNom.TabIndex = 3;
             labelNom.Text = "nom du film";
             // 
@@ -101,11 +100,10 @@
             // 
             // labelAuteur
             // 
-            labelAuteur.AutoSize = true;
             labelAuteur.ForeColor = Color.White;
             labelAuteur.Location = new Point(60, 282);
             labelAuteur.Name = "labelAuteur";
-            labelAuteur.Size = new Size(67, 15);
+            labelAuteur.Size = new Size(232, 17);
             labelAuteur.TabIndex = 5;
             labelAuteur.Text = "real du film";
             // 
@@ -117,7 +115,7 @@
             textBoxResume.Multiline = true;
             textBoxResume.Name = "textBoxResume";
             textBoxResume.ReadOnly = true;
-            textBoxResume.Size = new Size(291, 72);
+            textBoxResume.Size = new Size(291, 145);
             textBoxResume.TabIndex = 6;
             // 
             // textBox1
@@ -128,7 +126,7 @@
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
             textBox1.ReadOnly = true;
-            textBox1.Size = new Size(301, 60);
+            textBox1.Size = new Size(301, 130);
             textBox1.TabIndex = 7;
             // 
             // label1

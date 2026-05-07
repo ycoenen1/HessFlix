@@ -1,5 +1,8 @@
 using LibVLCSharp.Shared;
+using System.Text.Json;
+
 using WinFormsApp3;
+
 
 
 namespace Fenetre_Infos
@@ -9,25 +12,44 @@ namespace Fenetre_Infos
 
         Form form_principale;
         Lecteur fenetre;
-      
-
 
         public Fenetre_Infos(Form principale)
         {
-            Core.Initialize();
+
             InitializeComponent();
             form_principale = principale;
-        
-            var media = new Media(new LibVLC(), "C:\\Temp\\video.webm");
+
+            var media = new Media(new LibVLC(), "C:\\Temp\\Action_ou_Vrit.mp4");
             media.Parse(MediaParseOptions.ParseLocal);
-            textBoxResume.Text = media.Meta(MetadataType.Description);
-            labelNom.Text = media.Meta(MetadataType.Title); 
-            labelDate.Text = media.Meta(MetadataType.Date);
-            labelAuteur.Text = media.Meta(MetadataType.Artist);
-            textBox1.Text = media.Meta(MetadataType.Actors);
+
+
+
+            FilmInfos lesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
+
+            string jsonString = File.ReadAllText("C:\\Temp\\Films.json");
+
+
+            using JsonDocument doc = JsonDocument.Parse(jsonString);
+            JsonElement root = doc.RootElement;
+
+
+            JsonElement Film = root.GetProperty("films")[0];
+
+
+            labelNom.Text = Film.GetProperty("titre").GetString();
+            labelDate.Text = Film.GetProperty("date_de_sortie").GetString();
+            labelAuteur.Text = Film.GetProperty("realisateur").GetString();
+            textBoxResume.Text = Film.GetProperty("resume").GetString();
+            var acteurs = Film.GetProperty("acteurs");
+            for ( int i = 0; i < acteurs.GetArrayLength(); i++)
+            {
+                textBox1.Text += acteurs[i].GetString() + Environment.NewLine;
+            }   
+            //pictureBox1.Image
+
+
 
         }
-
         private void lancerLecture_Click(object sender, EventArgs e)
         {
             fenetre = new Lecteur(afficherPrincipale, this.Show);
