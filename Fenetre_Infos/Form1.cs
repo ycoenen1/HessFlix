@@ -1,4 +1,4 @@
-using LibVLCSharp.Shared;
+
 using System.Text.Json;
 
 using WinFormsApp3;

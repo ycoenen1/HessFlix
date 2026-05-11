@@ -6,6 +6,8 @@ using WinFormsApp3;
 namespace HessFlix2
 {
     using Fenetre_Infos;
+    using System.Text.Json;
+
     public partial class Fenetre_Principale : Form
     {
         public Fenetre_Principale()
@@ -13,7 +15,20 @@ namespace HessFlix2
 
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
-            pictureBox36.Tag = "Action ou Vérité";
+            FilmInfos tousLesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
+         
+            foreach (var film in tousLesFilms.films)
+            {
+                PictureBox pb = new PictureBox();
+                pb.Width = 150;
+                pb.Height = 220;
+                pb.SizeMode = PictureBoxSizeMode.StretchImage;
+                pb.Load(film.image);
+                flowLayoutPanel1.Controls.Add(pb);
+                
+               
+            }
+            
 
 
         }
@@ -76,19 +91,7 @@ namespace HessFlix2
 
 
         }
-
-
-        private void pictureBox36_Click(object sender, EventArgs e)
-        {
-            PictureBox pb = (PictureBox)sender;
-
-            string titreFilm = pb.Tag?.ToString();
-
-            Fenetre_Infos fenetre = new Fenetre_Infos(this, titreFilm);
-
-            fenetre.ShowDialog();
-        }
-
+        
 
     }
 }
