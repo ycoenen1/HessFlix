@@ -14,7 +14,7 @@ namespace Fenetre_Infos
         Lecteur fenetre;
         private object value;
 
-        public Fenetre_Infos(Form principale, string? titreFilm)
+        public Fenetre_Infos(Form principale)
         {
 
             InitializeComponent();

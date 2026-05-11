@@ -46,9 +46,9 @@
             // 
             lancerLecture.BackColor = Color.Red;
             lancerLecture.ForeColor = Color.White;
-            lancerLecture.Location = new Point(295, 244);
+            lancerLecture.Location = new Point(933, 85);
             lancerLecture.Name = "lancerLecture";
-            lancerLecture.Size = new Size(101, 23);
+            lancerLecture.Size = new Size(151, 36);
             lancerLecture.TabIndex = 0;
             lancerLecture.Text = "Lancer le film";
             lancerLecture.UseVisualStyleBackColor = false;
@@ -73,19 +73,20 @@
             // pictureBox1
             // 
             pictureBox1.InitialImage = null;
-            pictureBox1.Location = new Point(8, 9);
+            pictureBox1.Location = new Point(8, 53);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(1239, 229);
+            pictureBox1.Size = new Size(254, 390);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.TabIndex = 2;
             pictureBox1.TabStop = false;
             // 
             // labelNom
             // 
+            labelNom.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             labelNom.ForeColor = Color.White;
-            labelNom.Location = new Point(60, 252);
+            labelNom.Location = new Point(294, 53);
             labelNom.Name = "labelNom";
-            labelNom.Size = new Size(232, 15);
+            labelNom.Size = new Size(232, 36);
             labelNom.TabIndex = 3;
             labelNom.Text = "nom du film";
             // 
@@ -93,7 +94,7 @@
             // 
             labelDate.AutoSize = true;
             labelDate.ForeColor = Color.White;
-            labelDate.Location = new Point(60, 267);
+            labelDate.Location = new Point(294, 106);
             labelDate.Name = "labelDate";
             labelDate.Size = new Size(54, 15);
             labelDate.TabIndex = 4;
@@ -101,8 +102,9 @@
             // 
             // labelAuteur
             // 
+            labelAuteur.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             labelAuteur.ForeColor = Color.White;
-            labelAuteur.Location = new Point(60, 282);
+            labelAuteur.Location = new Point(294, 85);
             labelAuteur.Name = "labelAuteur";
             labelAuteur.Size = new Size(232, 17);
             labelAuteur.TabIndex = 5;
@@ -112,7 +114,7 @@
             // 
             textBoxResume.BackColor = Color.Black;
             textBoxResume.ForeColor = Color.White;
-            textBoxResume.Location = new Point(631, 270);
+            textBoxResume.Location = new Point(294, 234);
             textBoxResume.Multiline = true;
             textBoxResume.Name = "textBoxResume";
             textBoxResume.ReadOnly = true;
@@ -123,7 +125,7 @@
             // 
             textBox1.BackColor = Color.Black;
             textBox1.ForeColor = Color.White;
-            textBox1.Location = new Point(60, 345);
+            textBox1.Location = new Point(294, 151);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
             textBox1.ReadOnly = true;
@@ -134,7 +136,7 @@
             // 
             label1.AutoSize = true;
             label1.ForeColor = Color.White;
-            label1.Location = new Point(60, 327);
+            label1.Location = new Point(294, 133);
             label1.Name = "label1";
             label1.Size = new Size(47, 15);
             label1.TabIndex = 8;
@@ -144,7 +146,7 @@
             // 
             label2.AutoSize = true;
             label2.ForeColor = Color.White;
-            label2.Location = new Point(631, 252);
+            label2.Location = new Point(294, 216);
             label2.Name = "label2";
             label2.Size = new Size(49, 15);
             label2.TabIndex = 9;
