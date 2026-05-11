@@ -13,19 +13,19 @@ namespace HessFlix2
 
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
+            pictureBox36.Tag = "Action ou Vérité";
 
 
         }
-
-
+        
         private void Bar_Recherche_TextChanged(object sender, EventArgs e)
         {
-
+            // code recherhce tapez nom du film 
         }
 
         private void BTN_Recherche_Click(object sender, EventArgs e)
         {
-
+            // si recherche changer  fait la rechehr dans le json pour voir si match sinon renvoie un erreur pour recherche et renvoie Titre film si ok
         }
 
 
@@ -80,7 +80,12 @@ namespace HessFlix2
 
         private void pictureBox36_Click(object sender, EventArgs e)
         {
-            Fenetre_Infos fenetre = new Fenetre_Infos(this);
+            PictureBox pb = (PictureBox)sender;
+
+            string titreFilm = pb.Tag?.ToString();
+
+            Fenetre_Infos fenetre = new Fenetre_Infos(this, titreFilm);
+
             fenetre.ShowDialog();
         }
 
