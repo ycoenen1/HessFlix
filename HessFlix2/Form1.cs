@@ -11,7 +11,13 @@ namespace HessFlix2
     public partial class Fenetre_Principale : Form
     {
         FilmInfos tousLesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
-     
+        List<FilmInfo> resultat = new List<FilmInfo>();
+        /// <summary>
+        /// ouvre la fenetre principale de l'application, qui affiche tous les films disponibles, 
+        /// et permet d'accéder à la fenetre d'information de chaque film en cliquant sur son image.
+        /// Elle contient aussi une barre de recherche pour trouver un film rapidement, et un 
+        /// formulaire pour envoyer une suggestion par mail.
+        /// </summary>
         public Fenetre_Principale()
         {
 
@@ -25,7 +31,7 @@ namespace HessFlix2
                 pb.Width = 150;
                 pb.Height = 220;
                 pb.SizeMode = PictureBoxSizeMode.StretchImage;
-                pb.Load(film.image);
+                pb.LoadAsync(film.image);
                 pb.Tag = film;
                 pb.Click += Pb_Click;
                 flowLayoutPanel1.Controls.Add(pb);
@@ -110,59 +116,59 @@ namespace HessFlix2
         /// <param name="e"></param>
         private void Bar_Recherche_TextChanged(object sender, EventArgs e)
         {
-            string recherche = Bar_Recherche.Text.ToLower();
-            List<FilmInfo> resultat = new List<FilmInfo>();
-            if (recherche.Length == 0)
+            string recherche = Bar_Recherche.Text.Trim().ToLower();
+
+
+            if (recherche == "")
             {
                 flowLayoutRecherche.Visible = false;
                 flowLayoutRecherche.Controls.Clear();
                 resultat.Clear();
                 return;
             }
-     
+
+  
             flowLayoutRecherche.Controls.Clear();
             resultat.Clear();
-            foreach ( FilmInfo film in tousLesFilms.films)
+
+       
+            foreach (FilmInfo film in tousLesFilms.films)
             {
                 string nomFilm = film.titre.ToLower();
+
                 if (nomFilm.Contains(recherche))
                 {
                     resultat.Add(film);
                 }
             }
+
+           
             if (resultat.Count == 0)
             {
                 flowLayoutRecherche.Visible = false;
-                flowLayoutRecherche.Controls.Clear();
-                resultat.Clear();
                 return;
             }
-          
             flowLayoutRecherche.Visible = true;
+
             foreach (FilmInfo f in resultat)
             {
-              PictureBox pb = new PictureBox();
+                PictureBox pb = new PictureBox();
+
+                pb.Width = 75;
+                pb.Height = 105;
+                pb.SizeMode = PictureBoxSizeMode.StretchImage;
+
                 try
                 {
-                    
-                    pb.Load(f.image);
-                    Thread.Sleep( 10);
-                } catch (Exception ex)
-                {
-                    
+                    pb.LoadAsync(f.image); // 
                 }
-           
-                pb.Width = 75;
-              pb.Height = 110;
-              pb.SizeMode = PictureBoxSizeMode.StretchImage;
-             
-              
-              pb.Tag = f;
-              pb.Click += Pb_Click;
-              flowLayoutRecherche.Controls.Add(pb);
-                }
-            
-                
+                catch { }
+
+                pb.Tag = f;
+                pb.Click += Pb_Click;
+
+                flowLayoutRecherche.Controls.Add(pb);
+            }
 
         }
        

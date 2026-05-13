@@ -14,7 +14,12 @@ namespace Fenetre_Infos
         Lecteur fenetre;
         private object value;
         private FilmInfo _film;
-   
+        /// <summary>
+        /// ouvre la fenetre des infos du film et les affiches. Une fois le bouton lecture clické 
+        /// le film se lance
+        /// </summary>
+        /// <param name="principale"></param>
+        /// <param name="film"></param>
         public Fenetre_Infos(Form principale, FilmInfo film)
         {
 
@@ -35,7 +40,7 @@ namespace Fenetre_Infos
                textBox1.Text = string.Join(", ", _film.acteurs);
            
 
-            pictureBox1.Load(_film.image);
+            pictureBox1.LoadAsync(_film.image);
 
             textBoxGenres.Text = string.Join(", ", _film.genres);
 
@@ -48,7 +53,11 @@ namespace Fenetre_Infos
         {
             this.value = value;
         }
-
+        /// <summary>
+        /// cette méthode lance la lecture du film selectionné
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void lancerLecture_Click(object sender, EventArgs e)
         {
             fenetre = new Lecteur(afficherPrincipale, this.Show);
@@ -56,12 +65,18 @@ namespace Fenetre_Infos
             form_principale.Hide();
             this.Hide();
         }
-
+        /// <summary>
+        /// cette methode affiche
+        /// </summary>
         private void afficherPrincipale()
         {
             form_principale.Show();
         }
-
+        /// <summary>
+        /// quand le bouton est cliquel'utilisateur retourne à la fenetre principale de l'application, qui affiche tous les films disponibles,
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnRetourArriere_Click(object sender, EventArgs e)
         {
             this.Close();
