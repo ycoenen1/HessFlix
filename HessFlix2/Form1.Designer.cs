@@ -30,12 +30,10 @@
             label1 = new Label();
             label2 = new Label();
             Label_support = new Label();
-            Label_Pub = new DataGridView();
             flowLayoutPanel1 = new FlowLayoutPanel();
             flowLayoutRecherche = new FlowLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
             panelSuggestion.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)Label_Pub).BeginInit();
             SuspendLayout();
             // 
             // Logo_App
@@ -124,7 +122,7 @@
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.ForeColor = Color.White;
-            label1.Location = new Point(1688, 145);
+            label1.Location = new Point(1437, 29);
             label1.Name = "label1";
             label1.Size = new Size(100, 15);
             label1.TabIndex = 4;
@@ -135,7 +133,7 @@
             label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label2.AutoSize = true;
             label2.ForeColor = Color.White;
-            label2.Location = new Point(1688, 170);
+            label2.Location = new Point(1437, 54);
             label2.Name = "label2";
             label2.Size = new Size(89, 15);
             label2.TabIndex = 5;
@@ -146,27 +144,17 @@
             Label_support.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Label_support.AutoSize = true;
             Label_support.ForeColor = Color.White;
-            Label_support.Location = new Point(1688, 195);
+            Label_support.Location = new Point(1437, 79);
             Label_support.Name = "Label_support";
             Label_support.Size = new Size(96, 15);
             Label_support.TabIndex = 6;
             Label_support.Text = "🛠️ Support 24/24";
             // 
-            // Label_Pub
-            // 
-            Label_Pub.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            Label_Pub.ColumnHeadersHeight = 29;
-            Label_Pub.Location = new Point(1619, 221);
-            Label_Pub.Name = "Label_Pub";
-            Label_Pub.RowHeadersWidth = 51;
-            Label_Pub.Size = new Size(273, 808);
-            Label_Pub.TabIndex = 8;
-            // 
             // flowLayoutPanel1
             // 
-            flowLayoutPanel1.Location = new Point(24, 170);
+            flowLayoutPanel1.Location = new Point(12, 170);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(1566, 859);
+            flowLayoutPanel1.Size = new Size(1880, 859);
             flowLayoutPanel1.TabIndex = 9;
             // 
             // flowLayoutRecherche
@@ -189,7 +177,6 @@
             Controls.Add(label1);
             Controls.Add(label2);
             Controls.Add(Label_support);
-            Controls.Add(Label_Pub);
             ForeColor = Color.White;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Fenetre_Principale";
@@ -197,7 +184,6 @@
             ((System.ComponentModel.ISupportInitialize)Logo_App).EndInit();
             panelSuggestion.ResumeLayout(false);
             panelSuggestion.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)Label_Pub).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -219,7 +205,6 @@
         private Label Label_support;
         private DataGridView Suggestion_Films_Top_3;
         private TextBox Pseudo_Sugestion;
-        private DataGridView Label_Pub;
         private FlowLayoutPanel flowLayoutPanel1;
         private FlowLayoutPanel flowLayoutRecherche;
     }
