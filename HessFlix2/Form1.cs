@@ -36,7 +36,11 @@ namespace HessFlix2
 
 
         }
-
+        /// <summary>
+        /// Cette méthode ouvre la fenetre des informations du film que l'utilisateur a clické
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Pb_Click(object? sender, EventArgs e)
         {
             PictureBox pb = sender as PictureBox;
@@ -44,7 +48,12 @@ namespace HessFlix2
             Form fenetreInfos = new Fenetre_Infos(this, film);
             fenetreInfos.Show();
         }
-
+        /// <summary>
+        /// Cette méthode permet d'envoyer une suggestion par mail à l'adresse mail suivante:
+        /// hessflix67@gmail.com
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnEnvoyer_Click(object sender, EventArgs e)
         {
             try
@@ -91,14 +100,25 @@ namespace HessFlix2
 
 
         }
-
+        /// <summary>
+        /// Cette méthode permet de faire une recherche dans la barre de recherche, et d'afficher 
+        /// les résultats dans le flowLayoutRecherche. Elle est déclenchée à chaque fois que le 
+        /// texte de la barre de recherche change. Elle parcourt tous les films, et affiche 
+        /// ceux dont le titre contient le texte recherché.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Bar_Recherche_TextChanged(object sender, EventArgs e)
         {
-            
-            flowLayoutRecherche.Visible = true;
-            flowLayoutRecherche.Controls.Clear();
             string recherche = Bar_Recherche.Text.ToLower();
+            if (recherche.Length == 0)
+            {
+                flowLayoutRecherche.Visible = false;
+                flowLayoutRecherche.Controls.Clear();
+                return;
+            }
             List<FilmInfo> resultat = new List<FilmInfo>();
+            flowLayoutRecherche.Controls.Clear();
             resultat.Clear();
             foreach ( FilmInfo film in tousLesFilms.films)
             {
@@ -108,18 +128,29 @@ namespace HessFlix2
                     resultat.Add(film);
                 }
             }
-            foreach (FilmInfo f in resultat)
+            if (resultat.Count == 0)
             {
-                PictureBox pb = new PictureBox();
-                pb.Width = 75;
-                pb.Height = 110;
-                pb.SizeMode = PictureBoxSizeMode.StretchImage;
-                pb.Load(f.image);
-                pb.Tag = f;
-                pb.Click += Pb_Click;
-                flowLayoutRecherche.Controls.Add(pb);
+                flowLayoutRecherche.Visible = false;
+                flowLayoutRecherche.Controls.Clear();
             }
+            else
+            {
+                flowLayoutRecherche.Visible = true;
+                foreach (FilmInfo f in resultat)
+                {
+                    PictureBox pb = new PictureBox();
+                    pb.Width = 75;
+                    pb.Height = 110;
+                    pb.SizeMode = PictureBoxSizeMode.StretchImage;
+                    pb.Load(f.image);
+                    pb.Tag = f;
+                    pb.Click += Pb_Click;
+                    flowLayoutRecherche.Controls.Add(pb);
+                }
+            }
+                
 
         }
+       
     }
 }
