@@ -24,6 +24,8 @@ namespace HessFlix2
                 pb.Height = 220;
                 pb.SizeMode = PictureBoxSizeMode.StretchImage;
                 pb.Load(film.image);
+                pb.Tag = film;
+                pb.Click += Pb_Click;
                 flowLayoutPanel1.Controls.Add(pb);
                 
                
@@ -32,7 +34,15 @@ namespace HessFlix2
 
 
         }
-        
+
+        private void Pb_Click(object? sender, EventArgs e)
+        {
+            PictureBox pb = sender as PictureBox;
+            FilmInfo film = pb.Tag as FilmInfo;
+            Form fenetreInfos = new Fenetre_Infos(this, film);
+            fenetreInfos.Show();
+        }
+
         private void Bar_Recherche_TextChanged(object sender, EventArgs e)
         {
             // code recherhce tapez nom du film 

@@ -13,29 +13,30 @@ namespace Fenetre_Infos
         Form form_principale;
         Lecteur fenetre;
         private object value;
-
-        public Fenetre_Infos(Form principale)
+        private FilmInfo _film;
+   
+        public Fenetre_Infos(Form principale, FilmInfo film)
         {
 
             InitializeComponent();
             form_principale = principale;
+            _film = film;
 
-    
 
 
 
             FilmInfos lesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
 
        
+            labelNom.Text = _film.titre;
+             labelAuteur.Text = _film.realisateur;
+            labelAuteur.Text = _film.date_de_sortie;
+           textBoxResume.Text = _film.resume;
+               textBox1.Text = string.Join(", ", _film.acteurs);
+           
 
-            labelNom.Text = lesFilms.films[0].titre;
-            labelAuteur.Text = lesFilms.films[0].realisateur;
-            labelDate.Text = lesFilms.films[0].date_de_sortie;
-            textBoxResume.Text = lesFilms.films[0].resume;
-            textBox1.Text = string.Join(", ", lesFilms.films[0].acteurs);
-
-
-            pictureBox1.Load(lesFilms.films[0].image);
+            pictureBox1.Load(_film.image);
+  
 
 
 
