@@ -22,7 +22,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fenetre_Principale));
             Logo_App = new PictureBox();
             Bar_Recherche = new TextBox();
-            BTN_Recherche = new Button();
             panelSuggestion = new Panel();
             Pseudo_Sugestion = new TextBox();
             lblTitre = new Label();
@@ -33,6 +32,7 @@
             Label_support = new Label();
             Label_Pub = new DataGridView();
             flowLayoutPanel1 = new FlowLayoutPanel();
+            flowLayoutRecherche = new FlowLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)Logo_App).BeginInit();
             panelSuggestion.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Label_Pub).BeginInit();
@@ -59,19 +59,7 @@
             Bar_Recherche.PlaceholderText = "Choisir un Film, une Série,...";
             Bar_Recherche.Size = new Size(400, 23);
             Bar_Recherche.TabIndex = 1;
-            // 
-            // BTN_Recherche
-            // 
-            BTN_Recherche.Anchor = AnchorStyles.Top;
-            BTN_Recherche.BackColor = Color.Black;
-            BTN_Recherche.FlatStyle = FlatStyle.Flat;
-            BTN_Recherche.ForeColor = Color.White;
-            BTN_Recherche.Location = new Point(899, 49);
-            BTN_Recherche.Name = "BTN_Recherche";
-            BTN_Recherche.Size = new Size(120, 30);
-            BTN_Recherche.TabIndex = 2;
-            BTN_Recherche.Text = "Rechercher";
-            BTN_Recherche.UseVisualStyleBackColor = false;
+            Bar_Recherche.TextChanged += Bar_Recherche_TextChanged;
             // 
             // panelSuggestion
             // 
@@ -181,14 +169,22 @@
             flowLayoutPanel1.Size = new Size(936, 516);
             flowLayoutPanel1.TabIndex = 9;
             // 
+            // flowLayoutRecherche
+            // 
+            flowLayoutRecherche.Location = new Point(425, 79);
+            flowLayoutRecherche.Name = "flowLayoutRecherche";
+            flowLayoutRecherche.Size = new Size(398, 291);
+            flowLayoutRecherche.TabIndex = 10;
+            flowLayoutRecherche.Visible = false;
+            // 
             // Fenetre_Principale
             // 
             BackColor = Color.Black;
             ClientSize = new Size(1357, 717);
+            Controls.Add(flowLayoutRecherche);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(Logo_App);
             Controls.Add(Bar_Recherche);
-            Controls.Add(BTN_Recherche);
             Controls.Add(panelSuggestion);
             Controls.Add(label1);
             Controls.Add(label2);
@@ -212,7 +208,6 @@
 
         private PictureBox Logo_App;
         private TextBox Bar_Recherche;
-        private Button BTN_Recherche;
 
         private Panel panelSuggestion;
         private Label lblTitre;
@@ -226,5 +221,6 @@
         private TextBox Pseudo_Sugestion;
         private DataGridView Label_Pub;
         private FlowLayoutPanel flowLayoutPanel1;
+        private FlowLayoutPanel flowLayoutRecherche;
     }
 }

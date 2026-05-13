@@ -10,13 +10,15 @@ namespace HessFlix2
 
     public partial class Fenetre_Principale : Form
     {
+        FilmInfos tousLesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
+     
         public Fenetre_Principale()
         {
 
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
-            FilmInfos tousLesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
-         
+            
+
             foreach (var film in tousLesFilms.films)
             {
                 PictureBox pb = new PictureBox();
@@ -27,10 +29,10 @@ namespace HessFlix2
                 pb.Tag = film;
                 pb.Click += Pb_Click;
                 flowLayoutPanel1.Controls.Add(pb);
-                
-               
+
+
             }
-            
+
 
 
         }
@@ -42,18 +44,6 @@ namespace HessFlix2
             Form fenetreInfos = new Fenetre_Infos(this, film);
             fenetreInfos.Show();
         }
-
-        private void Bar_Recherche_TextChanged(object sender, EventArgs e)
-        {
-            // code recherhce tapez nom du film 
-        }
-
-        private void BTN_Recherche_Click(object sender, EventArgs e)
-        {
-            // si recherche changer  fait la rechehr dans le json pour voir si match sinon renvoie un erreur pour recherche et renvoie Titre film si ok
-        }
-
-
 
         private void btnEnvoyer_Click(object sender, EventArgs e)
         {
@@ -101,7 +91,35 @@ namespace HessFlix2
 
 
         }
-        
 
+        private void Bar_Recherche_TextChanged(object sender, EventArgs e)
+        {
+            
+            flowLayoutRecherche.Visible = true;
+            flowLayoutRecherche.Controls.Clear();
+            string recherche = Bar_Recherche.Text.ToLower();
+            List<FilmInfo> resultat = new List<FilmInfo>();
+            resultat.Clear();
+            foreach ( FilmInfo film in tousLesFilms.films)
+            {
+                string nomFilm = film.titre.ToLower();
+                if (nomFilm.Contains(recherche))
+                {
+                    resultat.Add(film);
+                }
+            }
+            foreach (FilmInfo f in resultat)
+            {
+                PictureBox pb = new PictureBox();
+                pb.Width = 75;
+                pb.Height = 110;
+                pb.SizeMode = PictureBoxSizeMode.StretchImage;
+                pb.Load(f.image);
+                pb.Tag = f;
+                pb.Click += Pb_Click;
+                flowLayoutRecherche.Controls.Add(pb);
+            }
+
+        }
     }
 }

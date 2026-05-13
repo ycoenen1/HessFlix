@@ -36,7 +36,9 @@ namespace Fenetre_Infos
            
 
             pictureBox1.Load(_film.image);
-  
+
+            textBoxGenres.Text = string.Join(", ", _film.genres);
+
 
 
 

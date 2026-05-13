@@ -39,6 +39,8 @@
             textBox1 = new TextBox();
             label1 = new Label();
             label2 = new Label();
+            textBoxGenres = new TextBox();
+            label = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -152,12 +154,33 @@
             label2.TabIndex = 9;
             label2.Text = "Resumé";
             // 
+            // textBoxGenres
+            // 
+            textBoxGenres.BackColor = Color.Black;
+            textBoxGenres.ForeColor = Color.White;
+            textBoxGenres.Location = new Point(294, 527);
+            textBoxGenres.Name = "textBoxGenres";
+            textBoxGenres.Size = new Size(100, 23);
+            textBoxGenres.TabIndex = 10;
+            // 
+            // label
+            // 
+            label.AutoSize = true;
+            label.ForeColor = Color.White;
+            label.Location = new Point(294, 509);
+            label.Name = "label";
+            label.Size = new Size(43, 15);
+            label.TabIndex = 11;
+            label.Text = "Genres";
+            // 
             // Fenetre_Infos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(1259, 658);
+            Controls.Add(label);
+            Controls.Add(textBoxGenres);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(textBox1);
@@ -188,5 +211,7 @@
         private TextBox textBox1;
         private Label label1;
         private Label label2;
+        private TextBox textBoxGenres;
+        private Label label;
     }
 }
