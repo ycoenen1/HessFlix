@@ -111,13 +111,15 @@ namespace HessFlix2
         private void Bar_Recherche_TextChanged(object sender, EventArgs e)
         {
             string recherche = Bar_Recherche.Text.ToLower();
+            List<FilmInfo> resultat = new List<FilmInfo>();
             if (recherche.Length == 0)
             {
                 flowLayoutRecherche.Visible = false;
                 flowLayoutRecherche.Controls.Clear();
+                resultat.Clear();
                 return;
             }
-            List<FilmInfo> resultat = new List<FilmInfo>();
+     
             flowLayoutRecherche.Controls.Clear();
             resultat.Clear();
             foreach ( FilmInfo film in tousLesFilms.films)
@@ -132,22 +134,34 @@ namespace HessFlix2
             {
                 flowLayoutRecherche.Visible = false;
                 flowLayoutRecherche.Controls.Clear();
+                resultat.Clear();
+                return;
             }
-            else
+          
+            flowLayoutRecherche.Visible = true;
+            foreach (FilmInfo f in resultat)
             {
-                flowLayoutRecherche.Visible = true;
-                foreach (FilmInfo f in resultat)
+              PictureBox pb = new PictureBox();
+                try
                 {
-                    PictureBox pb = new PictureBox();
-                    pb.Width = 75;
-                    pb.Height = 110;
-                    pb.SizeMode = PictureBoxSizeMode.StretchImage;
+                    
                     pb.Load(f.image);
-                    pb.Tag = f;
-                    pb.Click += Pb_Click;
-                    flowLayoutRecherche.Controls.Add(pb);
+                    Thread.Sleep( 10);
+                } catch (Exception ex)
+                {
+                    
                 }
-            }
+           
+                pb.Width = 75;
+              pb.Height = 110;
+              pb.SizeMode = PictureBoxSizeMode.StretchImage;
+             
+              
+              pb.Tag = f;
+              pb.Click += Pb_Click;
+              flowLayoutRecherche.Controls.Add(pb);
+                }
+            
                 
 
         }
