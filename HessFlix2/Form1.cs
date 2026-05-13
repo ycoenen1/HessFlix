@@ -68,8 +68,8 @@ namespace HessFlix2
                 }
 
                 MailMessage mail = new MailMessage();
-                mail.From = new MailAddress("jobletw@gmail.com");
-                mail.To.Add("willy.joblet@lyceeastier.com");
+                mail.From = new MailAddress("hessflix67@gmail.com");
+                mail.To.Add("hessflix67@gmail.com");
                 mail.Subject = "Nouvelle suggestion HessFlix";
 
                 mail.Body =
@@ -82,8 +82,8 @@ namespace HessFlix2
 
                 SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
                 smtp.Credentials = new NetworkCredential(
-                    "jobletw@gmail.com",
-                    "xssf omgv baiv ysbj"
+                    "hessflix67@gmail.com",
+                    "lpkj ydcp rfiz fqql"
                 );
                 smtp.EnableSsl = true;
 

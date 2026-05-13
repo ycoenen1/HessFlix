@@ -54,10 +54,10 @@
             Bar_Recherche.BackColor = Color.FromArgb(25, 25, 25);
             Bar_Recherche.BorderStyle = BorderStyle.FixedSingle;
             Bar_Recherche.ForeColor = Color.White;
-            Bar_Recherche.Location = new Point(424, 52);
+            Bar_Recherche.Location = new Point(581, 50);
             Bar_Recherche.Name = "Bar_Recherche";
             Bar_Recherche.PlaceholderText = "Choisir un Film, une Série,...";
-            Bar_Recherche.Size = new Size(400, 23);
+            Bar_Recherche.Size = new Size(763, 23);
             Bar_Recherche.TabIndex = 1;
             Bar_Recherche.TextChanged += Bar_Recherche_TextChanged;
             // 
@@ -69,7 +69,7 @@
             panelSuggestion.Controls.Add(lblTitre);
             panelSuggestion.Controls.Add(txtSuggestion);
             panelSuggestion.Controls.Add(btnEnvoyer);
-            panelSuggestion.Location = new Point(1072, 22);
+            panelSuggestion.Location = new Point(1619, 22);
             panelSuggestion.Name = "panelSuggestion";
             panelSuggestion.Size = new Size(250, 120);
             panelSuggestion.TabIndex = 3;
@@ -89,7 +89,7 @@
             // 
             lblTitre.AutoSize = true;
             lblTitre.ForeColor = Color.White;
-            lblTitre.Location = new Point(10, 10);
+            lblTitre.Location = new Point(10, 11);
             lblTitre.Name = "lblTitre";
             lblTitre.Size = new Size(81, 15);
             lblTitre.TabIndex = 0;
@@ -124,7 +124,7 @@
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.ForeColor = Color.White;
-            label1.Location = new Point(1141, 145);
+            label1.Location = new Point(1688, 145);
             label1.Name = "label1";
             label1.Size = new Size(100, 15);
             label1.TabIndex = 4;
@@ -135,7 +135,7 @@
             label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label2.AutoSize = true;
             label2.ForeColor = Color.White;
-            label2.Location = new Point(1141, 170);
+            label2.Location = new Point(1688, 170);
             label2.Name = "label2";
             label2.Size = new Size(89, 15);
             label2.TabIndex = 5;
@@ -146,7 +146,7 @@
             Label_support.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Label_support.AutoSize = true;
             Label_support.ForeColor = Color.White;
-            Label_support.Location = new Point(1141, 195);
+            Label_support.Location = new Point(1688, 195);
             Label_support.Name = "Label_support";
             Label_support.Size = new Size(96, 15);
             Label_support.TabIndex = 6;
@@ -156,31 +156,31 @@
             // 
             Label_Pub.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             Label_Pub.ColumnHeadersHeight = 29;
-            Label_Pub.Location = new Point(1049, 222);
+            Label_Pub.Location = new Point(1619, 221);
             Label_Pub.Name = "Label_Pub";
             Label_Pub.RowHeadersWidth = 51;
-            Label_Pub.Size = new Size(273, 484);
+            Label_Pub.Size = new Size(273, 808);
             Label_Pub.TabIndex = 8;
             // 
             // flowLayoutPanel1
             // 
             flowLayoutPanel1.Location = new Point(24, 170);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(936, 516);
+            flowLayoutPanel1.Size = new Size(1566, 859);
             flowLayoutPanel1.TabIndex = 9;
             // 
             // flowLayoutRecherche
             // 
-            flowLayoutRecherche.Location = new Point(425, 79);
+            flowLayoutRecherche.Location = new Point(581, 79);
             flowLayoutRecherche.Name = "flowLayoutRecherche";
-            flowLayoutRecherche.Size = new Size(398, 291);
+            flowLayoutRecherche.Size = new Size(763, 291);
             flowLayoutRecherche.TabIndex = 10;
             flowLayoutRecherche.Visible = false;
             // 
             // Fenetre_Principale
             // 
             BackColor = Color.Black;
-            ClientSize = new Size(1357, 717);
+            ClientSize = new Size(1904, 1041);
             Controls.Add(flowLayoutRecherche);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(Logo_App);
