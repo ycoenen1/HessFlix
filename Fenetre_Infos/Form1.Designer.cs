@@ -160,7 +160,7 @@
             textBoxGenres.ForeColor = Color.White;
             textBoxGenres.Location = new Point(294, 527);
             textBoxGenres.Name = "textBoxGenres";
-            textBoxGenres.Size = new Size(100, 23);
+            textBoxGenres.Size = new Size(585, 23);
             textBoxGenres.TabIndex = 10;
             // 
             // label

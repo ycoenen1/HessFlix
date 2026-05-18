@@ -4,6 +4,7 @@ namespace WinFormsApp3
     using System;
     using System.Diagnostics;
     using System.Drawing;
+    using System.Drawing.Printing;
     using System.Windows.Forms;
 
     public partial class Lecteur : Form
@@ -23,11 +24,15 @@ namespace WinFormsApp3
         private Form Form_Info;
         private Action afficherPrincipale;
         private Action afficherInfos;
+        private string cheminFilm;
 
-        public Lecteur(Action afficherPrincipale, Action afficherInfos)
+
+
+        public Lecteur(Action afficherPrincipale, Action afficherInfos, string url)
         {
             InitializeComponent();
             Core.Initialize();
+            cheminFilm = url;
 
             KeyPreview = true;
             KeyDown += new KeyEventHandler(ShortcutEvent);
@@ -50,7 +55,7 @@ namespace WinFormsApp3
             Button_pause.Width = 46;
             Button_pause.Height = 46;
             Button_pause.BringToFront();
-            string logoPath = Path.Combine(System.Windows.Forms.Application.StartupPath, "logo.png");
+     
             //button1.BackgroundImage = Image.FromFile(logoPath);
             trackBar1.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             trackBar2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -161,12 +166,11 @@ namespace WinFormsApp3
             
             media = new Media(_libVLC, file);
             _mp.Play(media);
-            if (File.Exists("C:\\Users\\sdevilliers\\Videos\\test.txt"))
-            {
-                StreamReader sr = new StreamReader("C:\\Users\\sdevilliers\\Videos\\test.txt");
+           
+                StreamReader sr = new StreamReader("D:\\film\\Action & Thriller\\Saga-Taken\\Taken 1.mp4");
                 var temps = sr.ReadToEnd();
                 _mp.Time = long.Parse(temps);
-            }
+            
 
 
                 Timer timer = new Timer { Interval = 2000 };
@@ -329,7 +333,7 @@ namespace WinFormsApp3
 
         private void Lecteur_FormClosing(object sender, FormClosingEventArgs e)
         {
-            StreamWriter sw = new StreamWriter("C:\\Users\\sdevilliers\\Videos\\test.txt");
+            StreamWriter sw = new StreamWriter("D:\\film\\Action & Thriller\\Saga-Taken\\Taken 1.mp4");
             sw.WriteLine(_mp.Time.ToString());
             sw.Close();
             //afficherPrincipale();

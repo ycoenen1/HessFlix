@@ -164,6 +164,7 @@
             // 
             // flowLayoutPanel1
             // 
+            flowLayoutPanel1.AutoScroll = true;
             flowLayoutPanel1.Location = new Point(24, 170);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Size = new Size(1566, 859);
@@ -171,6 +172,7 @@
             // 
             // flowLayoutRecherche
             // 
+            flowLayoutRecherche.AutoScroll = true;
             flowLayoutRecherche.Location = new Point(581, 79);
             flowLayoutRecherche.Name = "flowLayoutRecherche";
             flowLayoutRecherche.Size = new Size(763, 291);

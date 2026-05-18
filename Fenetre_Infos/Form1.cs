@@ -1,6 +1,6 @@
 
 using System.Text.Json;
-
+using System.Threading.Tasks;
 using WinFormsApp3;
 
 
@@ -28,17 +28,13 @@ namespace Fenetre_Infos
             _film = film;
 
 
-
-
-            FilmInfos lesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
-
        
             labelNom.Text = _film.titre;
              labelAuteur.Text = _film.realisateur;
             labelAuteur.Text = _film.date_de_sortie;
            textBoxResume.Text = _film.resume;
                textBox1.Text = string.Join(", ", _film.acteurs);
-           
+        
 
             pictureBox1.LoadAsync(_film.image);
 
@@ -58,12 +54,20 @@ namespace Fenetre_Infos
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void lancerLecture_Click(object sender, EventArgs e)
+        private void  lancerLecture_Click(object sender, EventArgs e)
         {
-            fenetre = new Lecteur(afficherPrincipale, this.Show);
-            fenetre.Show();
-            form_principale.Hide();
-            this.Hide();
+            Cursor.Current = Cursors.WaitCursor;
+         
+                fenetre = new Lecteur(afficherPrincipale, this.Show, _film.chemin);
+                fenetre.Show();
+                form_principale.Hide();
+                this.Hide();
+ 
+           Cursor.Current = Cursors.Default;
+
+
+
+
         }
         /// <summary>
         /// cette methode affiche

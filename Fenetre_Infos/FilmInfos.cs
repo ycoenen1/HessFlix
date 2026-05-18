@@ -21,6 +21,7 @@ namespace Fenetre_Infos
         public List<string> acteurs { get; set; }
         public List<string> genres { get; set; }
         public string image { get; set; }
+        public string chemin { get; set; } 
     }
 
 }

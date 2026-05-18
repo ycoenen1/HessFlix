@@ -31,7 +31,6 @@
             videoView1 = new LibVLCSharp.WinForms.VideoView();
             menuStrip1 = new MenuStrip();
             exitToolStripMenuItem = new ToolStripMenuItem();
-            openToolStripMenuItem = new ToolStripMenuItem();
             fullscreenToolStripMenuItem1 = new ToolStripMenuItem();
             pisteAudioToolStripMenuItem = new ToolStripMenuItem();
             sousTitresToolStripMenuItem = new ToolStripMenuItem();
@@ -61,7 +60,7 @@
             // 
             menuStrip1.BackColor = Color.Transparent;
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { exitToolStripMenuItem, openToolStripMenuItem, fullscreenToolStripMenuItem1, pisteAudioToolStripMenuItem, sousTitresToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { exitToolStripMenuItem, fullscreenToolStripMenuItem1, pisteAudioToolStripMenuItem, sousTitresToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 24);
@@ -75,14 +74,6 @@
             exitToolStripMenuItem.Size = new Size(54, 20);
             exitToolStripMenuItem.Text = "Retour";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
-            // 
-            // openToolStripMenuItem
-            // 
-            openToolStripMenuItem.BackColor = Color.DarkRed;
-            openToolStripMenuItem.Name = "openToolStripMenuItem";
-            openToolStripMenuItem.Size = new Size(48, 20);
-            openToolStripMenuItem.Text = "Open";
-            openToolStripMenuItem.Click += openToolStripMenuItem_Click;
             // 
             // fullscreenToolStripMenuItem1
             // 
@@ -195,7 +186,6 @@
         private LibVLCSharp.WinForms.VideoView videoView1;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem fullscreenToolStripMenuItem1;
-        private ToolStripMenuItem openToolStripMenuItem;
         private ToolStripMenuItem pisteAudioToolStripMenuItem;
         private ToolStripMenuItem sousTitresToolStripMenuItem;
         private TrackBar trackBar1;
