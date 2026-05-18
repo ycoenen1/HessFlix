@@ -61,7 +61,7 @@ namespace Fenetre_Infos
                 fenetre = new Lecteur(afficherPrincipale, this.Show, _film.chemin);
                 fenetre.Show();
                 form_principale.Hide();
-                this.Hide();
+                
  
            Cursor.Current = Cursors.Default;
 

@@ -39,12 +39,14 @@ namespace WinFormsApp3
 
             VideoSize = videoView1.Size;
             FormSize = this.Size;
-
+            using var media = new Media(new LibVLC(), cheminFilm);
+            
             _libVLC = new LibVLC();
             _mp = new MediaPlayer(_libVLC);
+            _mp.Play(media);
             videoView1.MediaPlayer = _mp;
             videoView1.Dock = DockStyle.Fill;
-
+     
             trackBar1.Minimum = 0;
             trackBar1.Maximum = 100;
             trackBar1.Value = 50;
@@ -114,14 +116,22 @@ namespace WinFormsApp3
         private string FormatTime(long time)
         {
             TimeSpan t = TimeSpan.FromMilliseconds(time);
-            return $"{t.Minutes:D2}:{t.Seconds:D2}";
+            if (t.Hours > 0)
+            {
+                return $"{t.Hours:D2}:{t.Minutes:D2}:{t.Seconds:D2}";
+            }else
+            {
+                return $"{t.Minutes:D2}:{t.Seconds:D2}";
+            }
+               
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            afficherPrincipale();
-            afficherInfos();
             this.Close();
+            _mp.Stop();
+
+
         }
 
         public void ShortcutEvent(object sender, KeyEventArgs e)
@@ -161,31 +171,7 @@ namespace WinFormsApp3
         }
 
 
-        public void PlayFile(string file)
-        {
-            
-            media = new Media(_libVLC, file);
-            _mp.Play(media);
-           
-                StreamReader sr = new StreamReader("D:\\film\\Action & Thriller\\Saga-Taken\\Taken 1.mp4");
-                var temps = sr.ReadToEnd();
-                _mp.Time = long.Parse(temps);
-            
-
-
-                Timer timer = new Timer { Interval = 2000 };
-            timer.Tick += (s, e) =>
-            {
-                timer.Stop();
-                FillSubtitlesMenu(sousTitresToolStripMenuItem);
-                FillAudioMenu(pisteAudioToolStripMenuItem);
-            };
-            timer.Start();
-            _timer.Start();
-            _hideTimer.Start();
-            Playing = true;
-
-        }
+  
 
         private void FillSubtitlesMenu(ToolStripMenuItem subtitlesMenu)
         {
@@ -214,22 +200,7 @@ namespace WinFormsApp3
             }
         }
 
-        private void FillAudioMenu(ToolStripMenuItem AudioMenu)
-        {
-            AudioMenu.DropDownItems.Clear();
-
-            var tracks = _mp.AudioTrackDescription;
-            Debug.WriteLine(tracks);
-            foreach (var track in tracks)
-            {
-                var item = new ToolStripMenuItem(track.Name)
-                {
-                    Tag = track.Id
-                };
-                item.Click += ChangeAudio;
-                AudioMenu.DropDownItems.Add(item);
-            }
-        }
+      
 
         private void ChangeAudio(object? sender, EventArgs e)
         {
@@ -244,6 +215,7 @@ namespace WinFormsApp3
         {
             if (!FullScreen)
             {
+                
                 videoView1.Location = new Point(0, 0);
                 this.WindowState = FormWindowState.Maximized;
                 FullScreen = true;
@@ -259,14 +231,7 @@ namespace WinFormsApp3
 
         }
 
-        private void openToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            OpenFileDialog ofd = new OpenFileDialog();
-            if (ofd.ShowDialog() == DialogResult.OK)
-            {
-                PlayFile(ofd.FileName);
-            }
-        }
+       
 
 
 
@@ -290,6 +255,12 @@ namespace WinFormsApp3
         private void trackBar2_MouseUp(object sender, MouseEventArgs e)
         {
             _isDragging = false;
+            if (_mp.Length > 0)
+            {
+        
+                _mp.Position = (float)trackBar2.Value / trackBar2.Maximum;
+           
+            }   
         }
 
         private void trackBar2_MouseDown(object sender, MouseEventArgs e)
@@ -333,7 +304,7 @@ namespace WinFormsApp3
 
         private void Lecteur_FormClosing(object sender, FormClosingEventArgs e)
         {
-            StreamWriter sw = new StreamWriter("D:\\film\\Action & Thriller\\Saga-Taken\\Taken 1.mp4");
+            StreamWriter sw = new StreamWriter(cheminFilm);
             sw.WriteLine(_mp.Time.ToString());
             sw.Close();
             //afficherPrincipale();

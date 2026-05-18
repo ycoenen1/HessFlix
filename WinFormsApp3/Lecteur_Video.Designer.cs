@@ -169,7 +169,7 @@
             Name = "Lecteur";
             Text = "Lecteur Vidéo";
             TopMost = true;
-            FormClosing += Lecteur_FormClosing;
+         
             MouseMove += Form1_MouseMove;
             Resize += Form1_Resize;
             ((System.ComponentModel.ISupportInitialize)videoView1).EndInit();
