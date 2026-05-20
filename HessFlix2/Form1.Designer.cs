@@ -153,9 +153,9 @@
             // flowLayoutPanel1
             // 
             flowLayoutPanel1.AutoScroll = true;
-            flowLayoutPanel1.Location = new Point(24, 170);
+            flowLayoutPanel1.Location = new Point(1, 170);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(1880, 859);
+            flowLayoutPanel1.Size = new Size(1903, 859);
             flowLayoutPanel1.TabIndex = 9;
             // 
             // flowLayoutRecherche

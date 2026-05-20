@@ -88,7 +88,7 @@
             labelNom.ForeColor = Color.White;
             labelNom.Location = new Point(294, 53);
             labelNom.Name = "labelNom";
-            labelNom.Size = new Size(232, 36);
+            labelNom.Size = new Size(486, 36);
             labelNom.TabIndex = 3;
             labelNom.Text = "nom du film";
             // 

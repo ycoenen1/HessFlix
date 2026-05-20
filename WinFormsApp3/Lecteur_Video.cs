@@ -26,7 +26,10 @@ namespace WinFormsApp3
         private Action afficherInfos;
         private string cheminFilm;
 
-
+        // ── Intro ──────────────────────────────────────────
+        private string _introPath = @"D:\film\intro.mp4.mp4";
+        private bool _introTerminee = false;
+        // ───────────────────────────────────────────────────
 
         public Lecteur(Action afficherPrincipale, Action afficherInfos, string url)
         {
@@ -39,16 +42,14 @@ namespace WinFormsApp3
 
             VideoSize = videoView1.Size;
             FormSize = this.Size;
-            using var media = new Media(new LibVLC(), cheminFilm);
-            
+
             _libVLC = new LibVLC();
             _mp = new MediaPlayer(_libVLC);
-      
-              _mp.Play(media);
-        
+            _mp.EndReached += OnMediaEndReached; // ← écouter la fin
+
             videoView1.MediaPlayer = _mp;
             videoView1.Dock = DockStyle.Fill;
-     
+
             trackBar1.Minimum = 0;
             trackBar1.Maximum = 100;
             trackBar1.Value = 50;
@@ -59,8 +60,7 @@ namespace WinFormsApp3
             Button_pause.Width = 46;
             Button_pause.Height = 46;
             Button_pause.BringToFront();
-     
-            //button1.BackgroundImage = Image.FromFile(logoPath);
+
             trackBar1.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             trackBar2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             trackBar2.BringToFront();
@@ -69,11 +69,9 @@ namespace WinFormsApp3
             CenterLabelUnderTrackBar();
             labelTime.BringToFront();
 
-
             _timer = new Timer();
             _timer.Interval = 500;
             _timer.Tick += Timer_Tick;
-
 
             _hideTimer = new Timer { Interval = 2000 };
             _hideTimer.Tick += HideTimer_Tick;
@@ -89,9 +87,44 @@ namespace WinFormsApp3
                 }
             };
             mousePollTimer.Start();
+
             this.afficherPrincipale = afficherPrincipale;
             this.afficherInfos = afficherInfos;
+
+            // ── Lancer l'intro en premier ──
+            LancerMedia(_introPath);
+
+            // Masquer les contrôles pendant l'intro
+            trackBar2.Enabled = false;
+            Button_pause.Enabled = false;
         }
+
+        // ── Lecture d'un média ─────────────────────────────
+        private void LancerMedia(string chemin)
+        {
+            var m = new Media(_libVLC, chemin);
+            _mp.Media = m;
+            _mp.Play();
+        }
+
+        // ── Fin d'un média → enchaîner sur le film ─────────
+        private void OnMediaEndReached(object? sender, EventArgs e)
+        {
+            if (_introTerminee) return; // film terminé, rien à faire
+            _introTerminee = true;
+
+            // VLC appelle cet event depuis son propre thread → BeginInvoke obligatoire
+            this.BeginInvoke(() =>
+            {
+                LancerMedia(cheminFilm);
+                Playing = true;
+                Button_pause.BackgroundImage = Fenetre_Video.Properties.Resources.pause;
+                Button_pause.Enabled = true;
+                trackBar2.Enabled = true;
+                _timer.Start();
+            });
+        }
+        // ───────────────────────────────────────────────────
 
         private void HideTimer_Tick(object? sender, EventArgs e)
         {
@@ -101,17 +134,14 @@ namespace WinFormsApp3
             labelTime.Visible = false;
             Button_pause.Visible = false;
             _hideTimer.Stop();
-
         }
 
         private void Timer_Tick(object? sender, EventArgs e)
         {
             if (!_isDragging && _mp.Length > 0)
             {
-
                 trackBar2.Value = (int)(_mp.Position * trackBar2.Maximum);
                 labelTime.Text = FormatTime(_mp.Time) + " / " + FormatTime(_mp.Length);
-
             }
         }
 
@@ -119,25 +149,26 @@ namespace WinFormsApp3
         {
             TimeSpan t = TimeSpan.FromMilliseconds(time);
             if (t.Hours > 0)
-            {
                 return $"{t.Hours:D2}:{t.Minutes:D2}:{t.Seconds:D2}";
-            }else
-            {
+            else
                 return $"{t.Minutes:D2}:{t.Seconds:D2}";
-            }
-               
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             this.Close();
             _mp.Stop();
-
-
         }
 
         public void ShortcutEvent(object sender, KeyEventArgs e)
         {
+            // Bloquer les raccourcis pendant l'intro (sauf Echap pour le plein écran)
+            if (!_introTerminee && e.KeyCode != Keys.Escape)
+            {
+                e.Handled = true;
+                return;
+            }
+
             if (e.KeyCode == Keys.Escape && FullScreen)
             {
                 this.FormBorderStyle = FormBorderStyle.Sizable;
@@ -153,29 +184,14 @@ namespace WinFormsApp3
                 if (e.KeyCode == Keys.Space)
                 {
                     if (_mp.State == VLCState.Playing)
-                    {
                         _mp.Pause();
-                    }
                     else
-                    {
                         _mp.Play();
-                    }
                 }
-                if (e.KeyCode == Keys.J)
-                {
-                    _mp.Position -= 0.01f;
-                }
-                if (e.KeyCode == Keys.L)
-                {
-                    _mp.Position += 0.01f;
-                }
+                if (e.KeyCode == Keys.J) _mp.Position -= 0.01f;
+                if (e.KeyCode == Keys.L) _mp.Position += 0.01f;
             }
         }
-
-
-  
-
-       
 
         private void ChangeSubtitle(object sender, EventArgs e)
         {
@@ -185,8 +201,6 @@ namespace WinFormsApp3
                 Debug.WriteLine(test);
             }
         }
-
-      
 
         private void ChangeAudio(object? sender, EventArgs e)
         {
@@ -201,11 +215,9 @@ namespace WinFormsApp3
         {
             if (!FullScreen)
             {
-                
-                
                 this.FormBorderStyle = FormBorderStyle.None;
                 this.WindowState = FormWindowState.Maximized;
-                videoView1.Dock = DockStyle.Fill;   
+                videoView1.Dock = DockStyle.Fill;
                 FullScreen = true;
             }
             else
@@ -216,20 +228,12 @@ namespace WinFormsApp3
                 videoView1.Location = VideoLocation;
                 FullScreen = false;
             }
-
         }
-
-       
-
-
 
         private void pauseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (_mp == null)
-            {
-                return;
-            }
-              if (_mp.IsPlaying)
+            if (_mp == null) return;
+            if (_mp.IsPlaying)
             {
                 _mp.Pause();
                 Playing = false;
@@ -239,7 +243,7 @@ namespace WinFormsApp3
             {
                 _mp.Play();
                 Playing = true;
-                Button_pause.BackgroundImage = Fenetre_Video.Properties.Resources.pause;  
+                Button_pause.BackgroundImage = Fenetre_Video.Properties.Resources.pause;
             }
         }
 
@@ -252,11 +256,7 @@ namespace WinFormsApp3
         {
             _isDragging = false;
             if (_mp.Length > 0)
-            {
-        
                 _mp.Position = (float)trackBar2.Value / trackBar2.Maximum;
-           
-            }   
         }
 
         private void trackBar2_MouseDown(object sender, MouseEventArgs e)
@@ -280,7 +280,6 @@ namespace WinFormsApp3
             labelTime.Top = trackBar2.Bottom - 15;
         }
 
-
         private void Form1_Resize(object sender, EventArgs e)
         {
             trackBar2.Width = videoView1.Width - trackBar1.Width;
@@ -303,8 +302,6 @@ namespace WinFormsApp3
             StreamWriter sw = new StreamWriter(cheminFilm);
             sw.WriteLine(_mp.Time.ToString());
             sw.Close();
-            //afficherPrincipale();
-            //afficherInfos();
         }
     }
 }
