@@ -83,6 +83,7 @@ namespace Fenetre_Infos
         /// <param name="e"></param>
         private void btnRetourArriere_Click(object sender, EventArgs e)
         {
+          afficherPrincipale();
             this.Close();
         }
     }

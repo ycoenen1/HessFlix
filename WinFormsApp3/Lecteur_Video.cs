@@ -43,7 +43,9 @@ namespace WinFormsApp3
             
             _libVLC = new LibVLC();
             _mp = new MediaPlayer(_libVLC);
-            _mp.Play(media);
+      
+              _mp.Play(media);
+        
             videoView1.MediaPlayer = _mp;
             videoView1.Dock = DockStyle.Fill;
      
@@ -173,23 +175,7 @@ namespace WinFormsApp3
 
   
 
-        private void FillSubtitlesMenu(ToolStripMenuItem subtitlesMenu)
-        {
-            subtitlesMenu.DropDownItems.Clear();
-            media.AddOption(":freetype-rel-fontsize=10");
-
-            var tracks = _mp.SpuDescription;
-            foreach (var track in tracks)
-            {
-                var item = new ToolStripMenuItem(track.Name)
-                {
-                    Tag = track.Id
-                };
-                item.Click += ChangeSubtitle;
-                subtitlesMenu.DropDownItems.Add(item);
-            }
-
-        }
+       
 
         private void ChangeSubtitle(object sender, EventArgs e)
         {
@@ -216,8 +202,10 @@ namespace WinFormsApp3
             if (!FullScreen)
             {
                 
-                videoView1.Location = new Point(0, 0);
+                
+                this.FormBorderStyle = FormBorderStyle.None;
                 this.WindowState = FormWindowState.Maximized;
+                videoView1.Dock = DockStyle.Fill;   
                 FullScreen = true;
             }
             else
@@ -237,13 +225,21 @@ namespace WinFormsApp3
 
         private void pauseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (Playing)
+            if (_mp == null)
+            {
+                return;
+            }
+              if (_mp.IsPlaying)
             {
                 _mp.Pause();
+                Playing = false;
+                Button_pause.BackgroundImage = Fenetre_Video.Properties.Resources.play2;
             }
             else
             {
                 _mp.Play();
+                Playing = true;
+                Button_pause.BackgroundImage = Fenetre_Video.Properties.Resources.pause;  
             }
         }
 

@@ -10,7 +10,7 @@ namespace HessFlix2
 
     public partial class Fenetre_Principale : Form
     {
-        FilmInfos tousLesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
+        FilmInfos tousLesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("D:\\Films.json"));
         List<FilmInfo> resultat = new List<FilmInfo>();
         /// <summary>
         /// ouvre la fenetre principale de l'application, qui affiche tous les films disponibles, 
@@ -35,6 +35,7 @@ namespace HessFlix2
                 pb.Tag = film;
                 pb.Click += Pb_Click;
                 flowLayoutPanel1.Controls.Add(pb);
+              
 
 
 
@@ -54,6 +55,7 @@ namespace HessFlix2
             FilmInfo film = pb.Tag as FilmInfo;
             Form fenetreInfos = new Fenetre_Infos(this, film);
             fenetreInfos.Show();
+            this.Hide();
         }
         /// <summary>
         /// Cette méthode permet d'envoyer une suggestion par mail à l'adresse mail suivante:
@@ -159,11 +161,10 @@ namespace HessFlix2
                 pb.Height = 105;
                 pb.SizeMode = PictureBoxSizeMode.StretchImage;
 
-                try
-                {
+              
                     pb.LoadAsync(f.image); // 
-                }
-                catch { }
+                
+              
 
                 pb.Tag = f;
                 pb.Click += Pb_Click;
