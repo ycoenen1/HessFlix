@@ -35,9 +35,9 @@
             pisteAudioToolStripMenuItem = new ToolStripMenuItem();
             sousTitresToolStripMenuItem = new ToolStripMenuItem();
             trackBar1 = new TrackBar();
-            Button_pause = new Button();
             trackBar2 = new TrackBar();
             labelTime = new Label();
+            Button_pause = new Button();
             ((System.ComponentModel.ISupportInitialize)videoView1).BeginInit();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)trackBar1).BeginInit();
@@ -109,22 +109,6 @@
             trackBar1.Scroll += trackBar1_Scroll;
             trackBar1.MouseMove += trackBar2_MouseDown;
             // 
-            // Button_pause
-            // 
-            Button_pause.Anchor = AnchorStyles.None;
-            Button_pause.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            Button_pause.BackColor = Color.Transparent;
-            Button_pause.BackgroundImage = (Image)resources.GetObject("Button_pause.BackgroundImage");
-            Button_pause.BackgroundImageLayout = ImageLayout.Zoom;
-            Button_pause.ForeColor = Color.Transparent;
-            Button_pause.Location = new Point(371, 207);
-            Button_pause.Name = "Button_pause";
-            Button_pause.Size = new Size(47, 46);
-            Button_pause.TabIndex = 3;
-            Button_pause.UseVisualStyleBackColor = false;
-            Button_pause.Click += pauseToolStripMenuItem_Click;
-            Button_pause.MouseMove += Form1_MouseMove;
-            // 
             // trackBar2
             // 
             trackBar2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -150,6 +134,22 @@
             labelTime.Size = new Size(0, 15);
             labelTime.TabIndex = 5;
             // 
+            // Button_pause
+            // 
+            Button_pause.Anchor = AnchorStyles.None;
+            Button_pause.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            Button_pause.BackColor = Color.Transparent;
+            Button_pause.BackgroundImage = Fenetre_Video.Properties.Resources.pause;
+            Button_pause.BackgroundImageLayout = ImageLayout.Zoom;
+            Button_pause.ForeColor = Color.Transparent;
+            Button_pause.Location = new Point(371, 207);
+            Button_pause.Name = "Button_pause";
+            Button_pause.Size = new Size(47, 46);
+            Button_pause.TabIndex = 3;
+            Button_pause.UseVisualStyleBackColor = false;
+            Button_pause.Click += pauseToolStripMenuItem_Click;
+            Button_pause.MouseMove += Form1_MouseMove;
+            // 
             // Lecteur
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -169,7 +169,6 @@
             Name = "Lecteur";
             Text = "Lecteur Vidéo";
             TopMost = true;
-         
             MouseMove += Form1_MouseMove;
             Resize += Form1_Resize;
             ((System.ComponentModel.ISupportInitialize)videoView1).EndInit();
@@ -189,9 +188,9 @@
         private ToolStripMenuItem pisteAudioToolStripMenuItem;
         private ToolStripMenuItem sousTitresToolStripMenuItem;
         private TrackBar trackBar1;
-        private Button Button_pause;
         private TrackBar trackBar2;
         private Label labelTime;
         private ToolStripMenuItem exitToolStripMenuItem;
+        private Button Button_pause;
     }
 }
