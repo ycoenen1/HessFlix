@@ -10,7 +10,7 @@ namespace HessFlix2
 
     public partial class Fenetre_Principale : Form
     {
-        FilmInfos tousLesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("C:\\Temp\\Films.json"));
+        FilmInfos tousLesFilms = JsonSerializer.Deserialize<FilmInfos>(File.ReadAllText("D:\\Films.json"));
         List<FilmInfo> resultat = new List<FilmInfo>();
         /// <summary>
         /// ouvre la fenetre principale de l'application, qui affiche tous les films disponibles, 
