@@ -117,6 +117,18 @@ namespace WinFormsApp3
             this.BeginInvoke(() =>
             {
                 LancerMedia(cheminFilm);
+                string titreEtExtension = media.Meta(MediaMeta.Title);
+                string titreSansExtension = titreEtExtension.Split('.')[0];
+                if (File.Exists(titreSansExtension))
+                {
+                    StreamReader sr = new StreamReader(titreSansExtension);
+                    string positionStr = sr.ReadLine();
+                    if (long.TryParse(positionStr, out long position))
+                    {
+                        _mp.Time = position;
+                    }
+                    sr.Close();
+                }
                 Playing = true;
                 Button_pause.BackgroundImage = Fenetre_Video.Properties.Resources.pause;
                 Button_pause.Enabled = true;
@@ -299,7 +311,9 @@ namespace WinFormsApp3
 
         private void Lecteur_FormClosing(object sender, FormClosingEventArgs e)
         {
-            StreamWriter sw = new StreamWriter(cheminFilm);
+            string titreEtExtension = media.Meta(MediaMeta.Title);
+            string titreSansExtension = titreEtExtension.Split('.')[0];
+            StreamWriter sw = new StreamWriter(titreSansExtension);
             sw.WriteLine(_mp.Time.ToString());
             sw.Close();
         }
