@@ -102,8 +102,8 @@ namespace WinFormsApp3
         // ── Lecture d'un média ─────────────────────────────
         private void LancerMedia(string chemin)
         {
-            var m = new Media(_libVLC, chemin);
-            _mp.Media = m;
+            media = new Media(_libVLC, chemin);
+            _mp.Media = media;
             _mp.Play();
         }
 
@@ -117,11 +117,19 @@ namespace WinFormsApp3
             this.BeginInvoke(() =>
             {
                 LancerMedia(cheminFilm);
-                string titreEtExtension = media.Meta(MediaMeta.Title);
-                string titreSansExtension = titreEtExtension.Split('.')[0];
-                if (File.Exists(titreSansExtension))
+                Timer timer = new Timer { Interval = 2000 };
+                timer.Tick += (s, e) =>
                 {
-                    StreamReader sr = new StreamReader(titreSansExtension);
+                    timer.Stop();
+                    FillSubtitlesMenu(sousTitresToolStripMenuItem);
+                    FillAudioMenu(pisteAudioToolStripMenuItem);
+                };
+                timer.Start();
+                string titreEtExtension = media.Meta(MetadataType.Title);
+                string titreSansExtension = titreEtExtension.Split('.')[0];
+                if (File.Exists("C:\\Users\\sdevilliers\\Videos\\" + titreSansExtension + ".txt"))
+                {
+                    StreamReader sr = new StreamReader("C:\\Users\\sdevilliers\\Videos\\" + titreSansExtension +".txt");
                     string positionStr = sr.ReadLine();
                     if (long.TryParse(positionStr, out long position))
                     {
@@ -138,6 +146,39 @@ namespace WinFormsApp3
         }
         // ───────────────────────────────────────────────────
 
+        private void FillSubtitlesMenu(ToolStripMenuItem subtitlesMenu)
+        {
+            subtitlesMenu.DropDownItems.Clear();
+            media.AddOption(":freetype-rel-fontsize=10");
+
+            var tracks = _mp.SpuDescription;
+            foreach (var track in tracks)
+            {
+                var item = new ToolStripMenuItem(track.Name)
+                {
+                    Tag = track.Id
+                };
+                item.Click += ChangeSubtitle;
+                subtitlesMenu.DropDownItems.Add(item);
+            }
+
+        }
+        private void FillAudioMenu(ToolStripMenuItem AudioMenu)
+        {
+            AudioMenu.DropDownItems.Clear();
+
+            var tracks = _mp.AudioTrackDescription;
+            Debug.WriteLine(tracks);
+            foreach (var track in tracks)
+            {
+                var item = new ToolStripMenuItem(track.Name)
+                {
+                    Tag = track.Id
+                };
+                item.Click += ChangeAudio;
+                AudioMenu.DropDownItems.Add(item);
+            }
+        }
         private void HideTimer_Tick(object? sender, EventArgs e)
         {
             trackBar1.Visible = false;
@@ -168,6 +209,11 @@ namespace WinFormsApp3
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            string titreEtExtension = media.Meta(MetadataType.Title);
+            string titreSansExtension = titreEtExtension.Split('.')[0];
+            StreamWriter sw = new StreamWriter("C:\\Users\\sdevilliers\\Videos\\" + titreSansExtension + ".txt");
+            sw.WriteLine(_mp.Time.ToString());
+            sw.Close();
             this.Close();
             _mp.Stop();
         }
@@ -311,9 +357,9 @@ namespace WinFormsApp3
 
         private void Lecteur_FormClosing(object sender, FormClosingEventArgs e)
         {
-            string titreEtExtension = media.Meta(MediaMeta.Title);
+            string titreEtExtension = media.Meta(MetadataType.Title);
             string titreSansExtension = titreEtExtension.Split('.')[0];
-            StreamWriter sw = new StreamWriter(titreSansExtension);
+            StreamWriter sw = new StreamWriter("C:\\Users\\sdevilliers\\Videos\\" + titreSansExtension + ".txt");
             sw.WriteLine(_mp.Time.ToString());
             sw.Close();
         }
